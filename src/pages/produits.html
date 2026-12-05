@@ -9,8 +9,6 @@ og: showroom-2.webp
 -->
 <section class="p3d" id="viewer" aria-label="Visionneuse 3D des carreaux">
   <div class="p3d__glow" aria-hidden="true"><span class="a"></span><span class="b"></span></div>
-  <canvas class="p3d__canvas" id="p3d-canvas" aria-hidden="true"></canvas>
-  <img class="p3d__flat" id="p3d-flat" alt="" hidden>
 
   <div class="container p3d__top">
     <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="{{root}}">Accueil</a><span>/</span><span>Nos carreaux</span></nav>
@@ -18,6 +16,9 @@ og: showroom-2.webp
     <div class="ptabs" role="group" aria-label="Catégories"><?php render_product_tabs(); ?></div>
   </div>
 
+  <div class="p3d__stage" id="p3d-stage">
+  <canvas class="p3d__canvas" id="p3d-canvas" aria-hidden="true"></canvas>
+  <img class="p3d__flat" id="p3d-flat" alt="" hidden>
   <div class="p3d__info" aria-live="polite">
     <button class="p3d__arrow" id="p-prev" aria-label="Carreau précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="p3d__text">
@@ -29,6 +30,7 @@ og: showroom-2.webp
     <button class="p3d__arrow" id="p-next" aria-label="Carreau suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <p class="p3d__hint" aria-hidden="true"><span></span>Glisser pour faire tourner</p>
+  </div>
 </section>
 
 <section class="section section--dark p3d-list" aria-labelledby="all-title">

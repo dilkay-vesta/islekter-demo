@@ -16,6 +16,8 @@ const DATA = JSON.parse($('#produits-data').textContent || '{}');
 const ALL = DATA.produits || [];
 const viewer = $('#viewer');
 const canvas = $('#p3d-canvas');
+const stageEl = $('#p3d-stage');
+const infoEl = $('.p3d__info');
 const nameEl = $('#p-name'), metaEl = $('#p-meta'), descEl = $('#p-desc'), cta = $('#p-cta');
 const ctaBase = cta.getAttribute('href');
 
@@ -190,11 +192,12 @@ if (!renderer || !ALL.length) {
   addEventListener('pointerup', () => { drag = false; viewer.classList.remove('is-drag'); });
 
   function resize() {
-    const r = viewer.getBoundingClientRect();
+    const r = stageEl.getBoundingClientRect();
     renderer.setSize(r.width, r.height, false);
     camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
   }
   addEventListener('resize', resize); resize();
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stageEl);
 
   const clock = new THREE.Clock();
   (function frame() {
@@ -202,9 +205,22 @@ if (!renderer || !ALL.length) {
     const r = viewer.getBoundingClientRect();
     if (r.bottom < 0) return;                       // hors écran : on ne calcule rien
     const t = clock.getElapsedTime(), now = performance.now();
-    camera.position.set(0, .15, mob() ? 8.4 : 5.6); camera.lookAt(0, -.05, 0);
-    holder.position.y = mob() ? .35 : 0;
-    stage.position.y = mob() ? .2 : 0;
+    // Cadrage automatique : le carreau (et son socle) remplit l'espace libre
+    // entre le haut de la scène et la fiche (nom, description, bouton) en bas.
+    const sr = stageEl.getBoundingClientRect(), sh = sr.height, sw = sr.width;
+    const ir = infoEl.getBoundingClientRect();
+    const side = innerWidth > 860;                                               // fiche à gauche sur ordinateur
+    const freeH = side ? sh - 40 : Math.max(160, sh - ir.height - 50);           // hauteur libre (px)
+    const freeL = side ? ir.right - sr.left + 20 : 0;                            // bord gauche de l'espace libre
+    const freeW = sw - freeL;
+    const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const wantPx = Math.min(freeH * .8, freeW * (sw < 600 ? 1.1 : 1.2));         // hauteur visée carreau + socle
+    const z = clamp(2.3 * sh / (wantPx * 2 * tan), 3.6, 12);                     // 2,3 = carreau + socle en unités 3D
+    const unit = 2 * z * tan / sh;                                               // unités 3D par pixel
+    const cx = (freeL + freeW / 2 - sw / 2) * unit;                              // centre de l'espace libre
+    const cy = side ? 0 : (sh / 2 - (freeH / 2 + 8)) * unit;
+    camera.position.set(0, 0, z); camera.lookAt(0, 0, 0);
+    holder.position.set(cx, cy + .2, 0); stage.position.set(cx, cy + .05, 0);
 
     if (!drag) { vel *= .94; rotY += vel + (reduce ? 0 : .004); }
     if (cur) {
