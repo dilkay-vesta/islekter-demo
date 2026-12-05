@@ -1,0 +1,182 @@
+{
+ "entreprise": "ISLEKTER",
+ "tel": "03 29 91 14 23",
+ "email": "contact@islekter-carrelage.com",
+ "adresse": "12 rue des Artilleurs",
+ "cp_ville": "55200 Commercy",
+ "jours": "Du mardi au samedi",
+ "heures": "9 h – 12 h et 14 h – 19 h",
+ "facebook": "https://www.facebook.com/Islektercarrelagecommercy/",
+ "instagram": "https://instagram.com/islekter_carrelage",
+ "linkedin": "https://www.linkedin.com/company/islekter/",
+ "accueil_intro": "Avec plus de 40 ans d’expertise, ISLEKTER transforme vos espaces avec des solutions haut de gamme et sur-mesure : carrelages, faïences, galets, mosaïques, pierres naturelles et marbres.",
+ "chiffres": [
+  {
+   "valeur": 40,
+   "suffixe": "+",
+   "texte": "ans d’expérience"
+  },
+  {
+   "valeur": 300,
+   "suffixe": "m²",
+   "texte": "d’exposition à Commercy"
+  },
+  {
+   "valeur": 5,
+   "suffixe": "",
+   "texte": "fabricants italiens & portugais sélectionnés"
+  },
+  {
+   "valeur": 0,
+   "suffixe": "€",
+   "texte": "pour votre devis, toujours gratuit"
+  }
+ ],
+ "avis": [
+  {
+   "nom": "Véronique Wenger",
+   "texte": "Une entreprise sérieuse. Travail de qualité et délais respectés. Conseils pertinents. Accueil magasin très chaleureux. La salle de bains réalisée est superbe et conforme à nos attentes. Un grand merci à toute l’équipe.",
+   "note": 5
+  },
+  {
+   "nom": "Pascal Burkarth",
+   "texte": "Très satisfait du travail réalisé par cette entreprise. L’équipe est très professionnelle, la réalisation est soignée. On recommande vivement cette entreprise.",
+   "note": 5
+  },
+  {
+   "nom": "Angélique Morel",
+   "texte": "Très bon accueil, j’adore ! Le choix est varié et le travail professionnel.",
+   "note": 5
+  }
+ ],
+ "realisations": [
+  {
+   "img": "assets/img/real-3.webp",
+   "cat": "sdb",
+   "alt": "Salle de bain marbre avec baignoire îlot"
+  },
+  {
+   "img": "assets/img/real-24.webp",
+   "cat": "exterieur",
+   "alt": "Plage de piscine en carrelage gris clair"
+  },
+  {
+   "img": "assets/img/real-10.webp",
+   "cat": "sdb",
+   "alt": "Douche en carreaux de ciment"
+  },
+  {
+   "img": "assets/img/real-17.webp",
+   "cat": "interieur",
+   "alt": "Grande véranda en carrelage effet bois"
+  },
+  {
+   "img": "assets/img/real-5.webp",
+   "cat": "sdb",
+   "alt": "Meuble double vasque bois et noir"
+  },
+  {
+   "img": "assets/img/real-19.webp",
+   "cat": "exterieur",
+   "alt": "Terrasse en carrelage effet bois"
+  },
+  {
+   "img": "assets/img/real-9.webp",
+   "cat": "sdb",
+   "alt": "Douche en mosaïque bleue"
+  },
+  {
+   "img": "assets/img/real-1.webp",
+   "cat": "sdb",
+   "alt": "Douche à l’italienne avec galets et paroi atelier"
+  },
+  {
+   "img": "assets/img/real-22.webp",
+   "cat": "exterieur",
+   "alt": "Plage de piscine en carrelage anthracite"
+  },
+  {
+   "img": "assets/img/real-13.webp",
+   "cat": "interieur",
+   "alt": "Hall et escalier en carrelage gris"
+  },
+  {
+   "img": "assets/img/real-2.webp",
+   "cat": "sdb",
+   "alt": "Mur en faïence 3D et double vasque noire"
+  },
+  {
+   "img": "assets/img/real-20.webp",
+   "cat": "exterieur",
+   "alt": "Terrasse effet bois avec bordure en galets"
+  },
+  {
+   "img": "assets/img/real-8.webp",
+   "cat": "sdb",
+   "alt": "Baignoire d’angle et faïence beige"
+  },
+  {
+   "img": "assets/img/real-16.webp",
+   "cat": "interieur",
+   "alt": "Sol effet parquet et escalier"
+  },
+  {
+   "img": "assets/img/real-12.webp",
+   "cat": "sdb",
+   "alt": "Salle de bain ouverte effet bois et galets"
+  },
+  {
+   "img": "assets/img/real-18.webp",
+   "cat": "exterieur",
+   "alt": "Allée extérieure en carrelage effet bois"
+  },
+  {
+   "img": "assets/img/real-6.webp",
+   "cat": "sdb",
+   "alt": "Salle de bain grise avec baignoire et douche"
+  },
+  {
+   "img": "assets/img/real-21.webp",
+   "cat": "exterieur",
+   "alt": "Allée en ardoise"
+  },
+  {
+   "img": "assets/img/real-4.webp",
+   "cat": "sdb",
+   "alt": "Salle de bain avec mur décoratif et miroirs ronds"
+  },
+  {
+   "img": "assets/img/real-14.webp",
+   "cat": "sdb",
+   "alt": "WC en carrelage gris et frise décorative"
+  },
+  {
+   "img": "assets/img/real-11.webp",
+   "cat": "sdb",
+   "alt": "Douche à l’italienne effet bois"
+  },
+  {
+   "img": "assets/img/real-23.webp",
+   "cat": "exterieur",
+   "alt": "Terrasse en ardoise grand format"
+  },
+  {
+   "img": "assets/img/real-7.webp",
+   "cat": "sdb",
+   "alt": "Baignoire encastrée et faïence grand format"
+  },
+  {
+   "img": "assets/img/real-15.webp",
+   "cat": "sdb",
+   "alt": "WC avec lave-mains et frise en mosaïque"
+  }
+ ],
+ "legal": {
+  "forme": "",
+  "siret": "",
+  "rcs": "",
+  "tva": "",
+  "directeur": "",
+  "hebergeur": ""
+ }
+}

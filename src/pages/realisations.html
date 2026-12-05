@@ -1,0 +1,41 @@
+<!--
+title: Nos réalisations — Carrelage & salles de bain | ISLEKTER
+description: Découvrez les salles de bain, sols intérieurs, terrasses et plages de piscine réalisés par les équipes ISLEKTER en Meuse et Meurthe-et-Moselle.
+slug: realisations
+nav: inspirations,realisations
+header: light
+og: real-3.webp
+-->
+<section class="page-hero page-hero--short">
+  <div class="page-hero__bg"><img src="../assets/img/real-2.webp" alt="" data-parallax="0.15" fetchpriority="high"></div>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane" data-reveal><a href="{{root}}">Accueil</a><span>/</span><span>Inspirations</span><span>/</span><span>Réalisations</span></nav>
+    <span class="eyebrow" data-reveal>Inspirations</span>
+    <h1 data-split>Nos réalisations</h1>
+    <p class="lead" data-reveal style="--d:.4s">Salles de bain, pièces de vie, terrasses et piscines&nbsp;: un aperçu du travail de nos équipiers.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filters" role="group" aria-label="Filtrer les réalisations" data-reveal>
+      <button class="filter is-active" data-filter="*" aria-pressed="true">Tout voir</button>
+      <button class="filter" data-filter="sdb" aria-pressed="false">Salles de bain &amp; WC</button>
+      <button class="filter" data-filter="interieur" aria-pressed="false">Carrelage intérieur</button>
+      <button class="filter" data-filter="exterieur" aria-pressed="false">Carrelage extérieur</button>
+    </div>
+    <div class="gallery">
+<?php render_gallery('{{root}}', '{{icon:zoom}}'); ?>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse d’images" aria-hidden="true">
+  <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+  <button class="lightbox__btn lightbox__close" aria-label="Fermer">{{icon:close}}</button>
+  <button class="lightbox__btn lightbox__prev" aria-label="Image précédente">{{icon:arrow}}</button>
+  <button class="lightbox__btn lightbox__next" aria-label="Image suivante">{{icon:arrow}}</button>
+  <span class="lightbox__count"></span>
+</div>
+
+{{> cta}}

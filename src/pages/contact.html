@@ -1,0 +1,80 @@
+<!--
+title: Contact & devis gratuit — ISLEKTER Carrelage Commercy
+description: Contactez ISLEKTER pour votre projet de carrelage ou de salle de bain. Devis gratuit. {{c:adresse}}, {{c:cp_ville}} — {{c:tel}}.
+slug: contact
+nav: contact
+header: light
+-->
+<section class="page-hero page-hero--short">
+  <div class="page-hero__bg"><img src="../assets/img/equipe-3.webp" alt="" data-parallax="0.15" fetchpriority="high"></div>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane" data-reveal><a href="{{root}}">Accueil</a><span>/</span><span>Contact</span></nav>
+    <span class="eyebrow" data-reveal>Devis gratuit</span>
+    <h1 data-split>Parlons de votre projet</h1>
+    <p class="lead" data-reveal style="--d:.4s">Vous souhaitez changer d’horizon et repenser votre intérieur, votre extérieur, voire les deux&nbsp;? Nous sommes à votre écoute. Nos devis sont gratuits&nbsp;: c’est le moment de se lancer&nbsp;!</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <form class="form" id="contact-form" action="../contact.php" method="post" data-tel="{{c:tel}}" data-tel-link="{{f:tel_link}}" data-email="{{c:email}}" data-reveal novalidate>
+      <h2 style="font-size:clamp(1.7rem,3vw,2.4rem)">Formulaire de contact</h2>
+      <p class="muted" style="margin-bottom:28px">Les champs marqués * sont obligatoires.</p>
+      <div class="form__row">
+        <div class="field"><input id="f-nom" name="nom" type="text" placeholder=" " autocomplete="family-name" required><label for="f-nom">Nom *</label></div>
+        <div class="field"><input id="f-prenom" name="prenom" type="text" placeholder=" " autocomplete="given-name"><label for="f-prenom">Prénom</label></div>
+      </div>
+      <div class="form__row">
+        <div class="field"><input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="f-email">E-mail *</label></div>
+        <div class="field"><input id="f-tel" name="telephone" type="tel" placeholder=" " autocomplete="tel"><label for="f-tel">Téléphone</label></div>
+      </div>
+      <div class="form__row">
+        <div class="field">
+          <select id="f-projet" name="projet">
+            <option>Création de salle de bain</option>
+            <option>Pose de carrelage intérieur</option>
+            <option>Pose de carrelage extérieur / terrasse</option>
+            <option>Achat de carrelage / faïence</option>
+            <option>Autre demande</option>
+          </select>
+          <label for="f-projet">Votre projet</label>
+        </div>
+        <div class="field"><input id="f-ville" name="ville" type="text" placeholder=" " autocomplete="address-level2"><label for="f-ville">Ville du chantier</label></div>
+      </div>
+      <div class="field"><textarea id="f-msg" name="message" placeholder=" " required></textarea><label for="f-msg">Décrivez votre projet *</label></div>
+      <div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+      <label class="check"><input type="checkbox" name="rgpd" value="oui" required><span>J’accepte que mes données soient utilisées pour traiter ma demande, conformément à la <a href="{{root}}politique-de-confidentialite/">politique de confidentialité</a>. *</span></label>
+      <button class="btn btn--red" type="submit" data-magnetic>Envoyer ma demande {{icon:arrow}}</button>
+      <div class="form__status" role="status" aria-live="polite"></div>
+    </form>
+
+    <aside class="contact-side">
+      <div class="infos" data-stagger=".1">
+        <a class="info" href="tel:{{f:tel_link}}" data-reveal="right"><span class="info__icon" style="color:#fff">{{icon:phone}}</span><span><small>Téléphone</small><strong>{{c:tel}}</strong></span></a>
+        <a class="info" href="mailto:{{c:email}}" data-reveal="right"><span class="info__icon" style="color:#fff">{{icon:mail}}</span><span><small>E-mail</small><strong>{{c:email}}</strong></span></a>
+        <a class="info" href="{{f:maps_link}}" target="_blank" rel="noopener" data-reveal="right"><span class="info__icon" style="color:#fff">{{icon:pin}}</span><span><small>Showroom</small><strong>{{c:adresse}}<br>{{c:cp_ville}}</strong></span></a>
+        <div class="info" data-reveal="right"><span class="info__icon" style="color:#fff">{{icon:clock}}</span><span><small>Horaires</small><strong>{{c:jours}}<br>{{c:heures}}</strong></span></div>
+      </div>
+      <div data-reveal>
+        <p style="margin:30px 0 0;font-family:var(--font-title);font-weight:500">Suivez-nous</p>
+        <div class="socials">
+          <a href="{{c:facebook}}" target="_blank" rel="noopener" aria-label="Facebook">{{icon:facebook}}</a>
+          <a href="{{c:instagram}}" target="_blank" rel="noopener" aria-label="Instagram">{{icon:instagram}}</a>
+          <a href="{{c:linkedin}}" target="_blank" rel="noopener" aria-label="LinkedIn">{{icon:linkedin}}</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <div class="container">
+    <div class="map" data-map="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2630.3982066259414!2d5.585008015850794!3d48.75519141592125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47eb45458cb072a1%3A0x7d6c4ef351b52172!2s12%20Av.%20des%20Artilleurs%2C%2055200%20Commercy!5e0!3m2!1sfr!2sfr!4v1674572966196!5m2!1sfr!2sfr" data-reveal style="margin-top:clamp(40px,6vw,70px)">
+      <div class="map__placeholder">
+        <div>
+          <div class="map__pin" aria-hidden="true"></div>
+          <strong>{{c:adresse}}, {{c:cp_ville}}</strong>
+          <p>Le plan est fourni par Google Maps, qui peut déposer des cookies. Il ne se charge que si vous cliquez.</p>
+          <button class="btn" type="button" style="margin-top:14px">Afficher le plan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

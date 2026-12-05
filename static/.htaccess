@@ -1,0 +1,33 @@
+# Pages d'erreur et cache des fichiers statiques (serveurs Apache : o2switch, OVH, Hostinger…)
+DirectoryIndex index.php index.html
+ErrorDocument 404 /404/index.php
+Options -Indexes
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+
+# Forcer HTTPS et www
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteRule ^ https://www.islekter-carrelage.com%{REQUEST_URI} [L,R=301]
+  # Anciennes adresses WordPress
+  RewriteRule ^cookies-et-traceurs/?$ /politique-de-confidentialite/ [L,R=301]
+  RewriteRule ^feed/?$ / [L,R=301]
+</IfModule>
+
+# Pas d'exécution de scripts dans le dossier des photos envoyées
+<IfModule mod_rewrite.c>
+  RewriteRule ^assets/uploads/.*\.(php|phtml|php\d|phar|pl|py|cgi|sh)$ - [F,L,NC]
+</IfModule>

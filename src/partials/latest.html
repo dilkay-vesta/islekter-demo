@@ -1,0 +1,19 @@
+<section class="section section--stone" aria-labelledby="latest-title" style="overflow:hidden">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Inspirations</span>
+        <h2 id="latest-title" data-split>Nos dernières réalisations</h2>
+      </div>
+      <a class="link-arrow" href="{{root}}realisations/" data-reveal>Voir les réalisations {{icon:arrow}}</a>
+    </div>
+  </div>
+  <div class="hscroll-wrap" data-reveal="left">
+    <div class="hscroll" tabindex="0" aria-label="Galerie défilante de réalisations">
+      <div class="hscroll__track">
+<?php render_latest('{{root}}'); ?>
+      </div>
+    </div>
+    <div class="progress"><span></span></div>
+  </div>
+</section>
