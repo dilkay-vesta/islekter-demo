@@ -2,8 +2,7 @@
 
 Version de démonstration du nouveau site d'ISLEKTER Carrelage (Commercy, Meuse).
 
-- **Site n°1** (clair, animé) : https://dilkay-vesta.github.io/islekter-demo/
-- **Site n°2** (immersif, carreaux 3D) : https://dilkay-vesta.github.io/islekter-demo/site-2/
+**Voir le site : https://dilkay-vesta.github.io/islekter-demo/**
 
 Code source complet du site n°1 : branche `site-1-source`.
 
