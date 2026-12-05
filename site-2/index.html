@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ISLEKTER — Carrelage & salle de bain sur-mesure à Commercy (Meuse)</title>
+  <meta name="description" content="Plus de 40 ans de pose de carrelage et de création de salles de bain sur-mesure en Meuse et Meurthe-et-Moselle. Showroom de 300 m² à Commercy. Devis gratuit.">
+  <link rel="canonical" href="https://www.islekter-carrelage.com/">
+  <meta name="theme-color" content="#060607">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="ISLEKTER — Le carrelage, sans à-peu-près">
+  <meta property="og:description" content="Pose de carrelage et salles de bain sur-mesure à Commercy depuis plus de 40 ans.">
+  <meta property="og:image" content="https://www.islekter-carrelage.com/assets/img/real-3.webp">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preload" href="assets/fonts/archivo-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"ISLEKTER Carrelage","url":"https://www.islekter-carrelage.com/","telephone":"+33329911423","email":"contact@islekter-carrelage.com","address":{"@type":"PostalAddress","streetAddress":"12 rue des Artilleurs","postalCode":"55200","addressLocality":"Commercy","addressCountry":"FR"},"areaServed":["Meuse","Meurthe-et-Moselle"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"14:00","closes":"19:00"}]}
+  </script>
+  <script type="importmap">{ "imports": { "three": "./assets/js/three.module.min.js" } }</script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- Écran de chargement -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__logo">
+      <img class="loader__ghost" src="assets/img/logo-blanc.png" alt="" width="340" height="103">
+      <img class="loader__fill" src="assets/img/logo-blanc.png" alt="" width="340" height="103">
+    </div>
+    <span class="loader__pct mono" id="loader-pct">000%</span>
+  </div>
+
+  <!-- Ambiance lumineuse + scène 3D -->
+  <div class="glow" aria-hidden="true"><span class="glow__a"></span><span class="glow__b"></span></div>
+  <canvas class="scene" id="scene" aria-hidden="true"></canvas>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+  <header class="header">
+    <a class="header__left mono" href="tel:+33329911423"><span class="dot"></span>Commercy · 55</a>
+    <a class="header__logo" href="#accueil" aria-label="ISLEKTER — retour en haut"><img src="assets/img/logo-blanc.png" alt="ISLEKTER Carrelage &amp; Faïence" width="340" height="103"></a>
+    <div class="header__right">
+      <button class="menu-btn mono" id="menu-btn" aria-expanded="false" aria-controls="menu"><span class="dots"><i></i><i></i><i></i><i></i></span>Menu</button>
+      <a class="pill mono" href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <nav class="menu" id="menu" aria-label="Menu" aria-hidden="true">
+    <ul>
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#savoir-faire">Savoir-faire</a></li>
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="menu__foot mono">
+      <a href="tel:+33329911423">03 29 91 14 23</a>
+      <span>12 rue des Artilleurs · 55200 Commercy</span>
+      <span>Mar. → Sam. · 9h–12h / 14h–19h</span>
+    </div>
+  </nav>
+
+  <main id="contenu">
+
+    <!-- 1. Héros : carrousel de carreaux en 3D -->
+    <section class="hero" id="accueil">
+      <div class="hero__intro">
+        <p class="mono tag">Depuis plus de 40 ans · Meuse &amp; Meurthe-et-Moselle</p>
+        <h1 class="display">Carrelage &amp; salle de bain <span>sur-mesure</span></h1>
+      </div>
+      <div class="hero__label" aria-live="polite">
+        <button class="arrow arrow--prev" id="prev" aria-label="Matière précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div>
+          <p class="display hero__name" id="mat-name">Marbre Calacatta</p>
+          <p class="mono hero__type" id="mat-type">Grès cérame effet marbre</p>
+        </div>
+        <button class="arrow arrow--next" id="next" aria-label="Matière suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="hero__scroll mono"><span class="bar"><i id="mat-bar"></i></span>Défiler pour découvrir</div>
+      <div class="fallback" aria-hidden="true"></div>
+    </section>
+
+    <!-- 2. Récit au défilement -->
+    <section class="story" id="savoir-faire" aria-label="Notre savoir-faire">
+      <div class="story__sticky">
+        <div class="story__steps">
+          <article class="step is-on" data-step="0">
+            <p class="strike mono"><span>×</span><s>Joints approximatifs</s></p>
+            <h2 class="display">Pose au<br>millimètre</h2>
+            <p>Véritables artisans carreleurs, nos équipiers sont formés en interne. Calepinage, coupes, joints&nbsp;: chaque carreau est posé avec une précision professionnelle, depuis plus de 40 ans.</p>
+          </article>
+          <article class="step" data-step="1">
+            <p class="strike mono"><span>×</span><s>Catalogue standard</s></p>
+            <h2 class="display">Salle de bain<br>sur-mesure</h2>
+            <p>Douche à l’italienne, baignoire îlot, meubles, vasques, robinetterie&nbsp;: nous concevons et réalisons une salle de bain qui vous ressemble, en neuf comme en rénovation.</p>
+          </article>
+          <article class="step" data-step="2">
+            <p class="strike mono"><span>×</span><s>Imaginer à l’aveugle</s></p>
+            <h2 class="display">Conception<br>en 3D</h2>
+            <p>Douche ou baignoire&nbsp;? Une vasque ou deux&nbsp;? Uni ou motifs&nbsp;? Nos plans 3D vous permettent de voir votre future pièce avant le premier coup de truelle.</p>
+          </article>
+          <article class="step" data-step="3">
+            <p class="strike mono"><span>×</span><s>Délais à rallonge</s></p>
+            <h2 class="display">Délais<br>respectés</h2>
+            <p>Une équipe dédiée à votre projet et un planning clair&nbsp;: nous nous engageons sur les délais prévus pour la livraison de votre chantier.</p>
+          </article>
+        </div>
+        <div class="story__nav" role="tablist" aria-label="Étapes">
+          <button class="is-on" data-go="0" aria-label="Pose au millimètre"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></button>
+          <button data-go="1" aria-label="Salle de bain sur-mesure"><svg viewBox="0 0 24 24"><path d="M4 4h4a8 8 0 0 1 8 8M12 8h8M14 16v1M18 16v1M16 19v1M12 19v1M20 19v1"/></svg></button>
+          <button data-go="2" aria-label="Conception 3D"><svg viewBox="0 0 24 24"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5zM3.3 7 12 12l8.7-5M12 22V12"/></svg></button>
+          <button data-go="3" aria-label="Délais respectés"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Manifeste -->
+    <section class="manifest" id="manifeste">
+      <p class="manifest__word display" aria-hidden="true">Zéro<br>à-peu-près</p>
+      <div class="manifest__text">
+        <h2 class="display">Zéro à-peu-près</h2>
+        <p>Des matériaux sélectionnés en Italie et au Portugal, des sanitaires fabriqués en France, des équipiers formés chez nous. Le reste, c’est du savoir-faire.</p>
+      </div>
+    </section>
+
+    <!-- 4. Collections : arc de carreaux -->
+    <section class="collections" id="collections">
+      <div class="collections__sticky">
+        <div class="collections__text">
+          <p class="mono tag">Showroom de Commercy</p>
+          <h2 class="display">300 m²<br>de matières</h2>
+          <p>Marbres, bois, ciment, pierres naturelles, mosaïques, faïences&nbsp;: venez toucher, comparer, choisir. Nos collections viennent des meilleurs fabricants européens.</p>
+          <ul class="brands mono">
+            <li>Panaria · IT</li><li>CRZ64 · IT</li><li>Mariner · IT</li><li>Revigres · PT</li><li>Dominó · PT</li>
+          </ul>
+          <p class="mono note">Visuels d’inspiration · collections complètes au showroom</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Réalisations -->
+    <section class="section" id="realisations">
+      <div class="wrap head">
+        <h2 class="display">Nos<br>réalisations</h2>
+        <p>Salles de bain, pièces de vie, terrasses, plages de piscine&nbsp;: un aperçu des chantiers de nos équipes en Meuse et Meurthe-et-Moselle. <span class="mono drag-hint">← Glisser →</span></p>
+      </div>
+      <div class="strip" tabindex="0" aria-label="Photos de réalisations, faire défiler horizontalement">
+        <div class="strip__track">
+          <figure><img src="assets/img/real-3.webp" alt="Salle de bain marbre avec baignoire îlot et double vasque" loading="lazy" width="640" height="853"><figcaption class="mono">Salle de bain</figcaption></figure>
+          <figure><img src="assets/img/real-24.webp" alt="Plage de piscine en carrelage gris clair" loading="lazy" width="640" height="853"><figcaption class="mono">Piscine</figcaption></figure>
+          <figure><img src="assets/img/real-10.webp" alt="Douche à l’italienne en carreaux de ciment" loading="lazy" width="640" height="1385"><figcaption class="mono">Douche</figcaption></figure>
+          <figure><img src="assets/img/real-5.webp" alt="Meuble double vasque bois et noir" loading="lazy" width="640" height="1136"><figcaption class="mono">Salle de bain</figcaption></figure>
+          <figure><img src="assets/img/real-19.webp" alt="Terrasse en carrelage effet bois" loading="lazy" width="640" height="853"><figcaption class="mono">Terrasse</figcaption></figure>
+          <figure><img src="assets/img/real-9.webp" alt="Douche en mosaïque bleue" loading="lazy" width="640" height="1385"><figcaption class="mono">Mosaïque</figcaption></figure>
+          <figure><img src="assets/img/real-17.webp" alt="Véranda en carrelage effet parquet" loading="lazy" width="640" height="1385"><figcaption class="mono">Intérieur</figcaption></figure>
+          <figure><img src="assets/img/real-8.webp" alt="Baignoire d’angle et faïence beige" loading="lazy" width="640" height="853"><figcaption class="mono">Salle de bain</figcaption></figure>
+          <figure><img src="assets/img/real-22.webp" alt="Plage de piscine en carrelage anthracite" loading="lazy" width="640" height="853"><figcaption class="mono">Piscine</figcaption></figure>
+          <figure><img src="assets/img/real-2.webp" alt="Mur en faïence 3D et double vasque noire" loading="lazy" width="640" height="480"><figcaption class="mono">Salle de bain</figcaption></figure>
+          <figure><img src="assets/img/real-20.webp" alt="Terrasse effet bois et bordure en galets" loading="lazy" width="640" height="1385"><figcaption class="mono">Terrasse</figcaption></figure>
+          <figure><img src="assets/img/real-1.webp" alt="Douche à l’italienne avec paroi atelier" loading="lazy" width="640" height="1385"><figcaption class="mono">Douche</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Chiffres + avis -->
+    <section class="section">
+      <div class="wrap">
+        <div class="stats">
+          <div><strong class="display"><span data-count="40">40</span>+</strong><span class="mono">ans de métier</span></div>
+          <div><strong class="display"><span data-count="300">300</span>m²</strong><span class="mono">de showroom</span></div>
+          <div><strong class="display"><span data-count="0">0</span>€</strong><span class="mono">le devis</span></div>
+        </div>
+        <div class="reviews">
+          <figure><blockquote>« Une entreprise sérieuse. Travail de qualité et délais respectés. Conseils pertinents. La salle de bains réalisée est superbe et conforme à nos attentes. »</blockquote><figcaption class="mono">Véronique W. · ★★★★★</figcaption></figure>
+          <figure><blockquote>« L’équipe est très professionnelle, la réalisation est soignée. On recommande vivement cette entreprise. »</blockquote><figcaption class="mono">Pascal B. · ★★★★★</figcaption></figure>
+          <figure><blockquote>« Très bon accueil, j’adore&nbsp;! Le choix est varié et le travail professionnel. »</blockquote><figcaption class="mono">Angélique M. · ★★★★★</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <h2 class="display faq__title">Foire aux<br>questions</h2>
+        <div class="faq">
+          <details><summary>Où se trouve le showroom ISLEKTER&nbsp;?</summary><p>Au 12 rue des Artilleurs, 55200 Commercy. 300 m² d’exposition, ouverts du mardi au samedi, de 9 h à 12 h et de 14 h à 19 h.</p></details>
+          <details><summary>Le devis est-il gratuit&nbsp;?</summary><p>Oui, nos devis sont gratuits et sans engagement. Appelez le 03 29 91 14 23 ou écrivez-nous avec le formulaire ci-dessous.</p></details>
+          <details><summary>Dans quels secteurs intervenez-vous&nbsp;?</summary><p>En Meuse et en Meurthe-et-Moselle, notamment autour de Commercy, Saint-Mihiel, Toul, Bar-le-Duc, Verdun et dans l’agglomération de Nancy.</p></details>
+          <details><summary>Créez-vous des salles de bain complètes&nbsp;?</summary><p>Oui&nbsp;: conception en 3D puis réalisation complète, carrelage, faïence, douche à l’italienne, baignoire, meubles, vasques, robinetterie et finitions.</p></details>
+          <details><summary>Réalisez-vous des salles de bain adaptées (PMR)&nbsp;?</summary><p>Oui, nous aménageons des salles de bain accessibles aux personnes à mobilité réduite, avec douche de plain-pied et équipements adaptés.</p></details>
+          <details><summary>Posez-vous du carrelage en extérieur&nbsp;?</summary><p>Oui&nbsp;: terrasses, allées, contours et plages de piscine, avec des carrelages adaptés au gel et à l’usage.</p></details>
+          <details><summary>D’où viennent vos carrelages&nbsp;?</summary><p>De fabricants italiens (Panaria, CRZ64, Mariner) et portugais (Revigres, Dominó). Nos équipements sanitaires sont de fabrication française.</p></details>
+          <details><summary>Travaillez-vous en rénovation comme en neuf&nbsp;?</summary><p>Oui, pour redonner du cachet à un logement ancien comme pour aménager une construction neuve.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Contact -->
+    <section class="section contact" id="contact">
+      <div class="wrap contact__in">
+        <h2 class="display">Parlons de<br>votre projet</h2>
+        <p>Devis gratuit. Laissez-nous vos coordonnées, on vous rappelle.</p>
+        <form id="contact-form" action="contact.php" method="post" novalidate>
+          <label class="sr" for="f-nom">Votre nom</label>
+          <input id="f-nom" name="nom" type="text" placeholder="VOTRE NOM" autocomplete="name" required>
+          <label class="sr" for="f-contact">Téléphone ou e-mail</label>
+          <input id="f-contact" name="contact" type="text" placeholder="TÉLÉPHONE OU E-MAIL" autocomplete="tel" required>
+          <label class="sr" for="f-msg">Votre projet</label>
+          <textarea id="f-msg" name="message" placeholder="VOTRE PROJET EN QUELQUES MOTS" rows="3"></textarea>
+          <input class="hp" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="consent"><input type="checkbox" name="rgpd" value="oui" required><span>J’accepte que mes données soient utilisées pour être recontacté (<a href="confidentialite.html">confidentialité</a>).</span></label>
+          <button class="glow-btn mono" type="submit">Être rappelé</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="contact__direct mono">
+          <a href="tel:+33329911423">03 29 91 14 23</a>
+          <a href="mailto:contact@islekter-carrelage.com">contact@islekter-carrelage.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="mono">© <span data-year>2026</span> ISLEKTER · 12 rue des Artilleurs, 55200 Commercy · Mar. → Sam. 9h–12h / 14h–19h</p>
+    <nav class="footer__pill mono" aria-label="Liens">
+      <a class="boxed" href="https://www.facebook.com/Islektercarrelagecommercy/" target="_blank" rel="noopener">Facebook</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Confidentialité</a>
+      <a class="boxed" href="https://instagram.com/islekter_carrelage" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </footer>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
