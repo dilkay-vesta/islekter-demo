@@ -178,5 +178,110 @@
   "tva": "",
   "directeur": "",
   "hebergeur": ""
- }
+ },
+ "categories_produits": [
+  {
+   "id": "marbre",
+   "nom": "Effet marbre"
+  },
+  {
+   "id": "pierre",
+   "nom": "Effet pierre"
+  },
+  {
+   "id": "bois",
+   "nom": "Effet bois"
+  },
+  {
+   "id": "decor",
+   "nom": "Ciment & décors"
+  },
+  {
+   "id": "mosaique",
+   "nom": "Mosaïques"
+  }
+ ],
+ "produits": [
+  {
+   "id": "marbre-calacatta",
+   "nom": "Marbre Calacatta",
+   "cat": "marbre",
+   "format": "",
+   "finition": "brillant",
+   "desc": "Fond blanc lumineux et veines grises : l’élégance intemporelle du marbre.",
+   "img": "assets/img/produits/marbre-calacatta.webp"
+  },
+  {
+   "id": "marbre-noir-or",
+   "nom": "Noir & or",
+   "cat": "marbre",
+   "format": "",
+   "finition": "brillant",
+   "desc": "Un marbre noir profond traversé de veines dorées, pour une pièce de caractère.",
+   "img": "assets/img/produits/marbre-noir-or.webp"
+  },
+  {
+   "id": "marbre-blanc-or",
+   "nom": "Blanc & or",
+   "cat": "marbre",
+   "format": "",
+   "finition": "brillant",
+   "desc": "Blanc crème aux fines veines dorées, doux et raffiné.",
+   "img": "assets/img/produits/marbre-blanc-or.webp"
+  },
+  {
+   "id": "onyx",
+   "nom": "Onyx vert d’eau",
+   "cat": "marbre",
+   "format": "",
+   "finition": "brillant",
+   "desc": "Des ondulations vert d’eau qui rappellent la pierre d’onyx.",
+   "img": "assets/img/produits/onyx.webp"
+  },
+  {
+   "id": "ardoise",
+   "nom": "Ardoise",
+   "cat": "pierre",
+   "format": "",
+   "finition": "mat",
+   "desc": "Le charme brut de la pierre naturelle, avec ses nuances rouille.",
+   "img": "assets/img/produits/ardoise.webp"
+  },
+  {
+   "id": "bois-caramel",
+   "nom": "Bois caramel",
+   "cat": "bois",
+   "format": "",
+   "finition": "mat",
+   "desc": "La chaleur du parquet, la résistance du carrelage.",
+   "img": "assets/img/produits/bois-caramel.webp"
+  },
+  {
+   "id": "ciment",
+   "nom": "Carreau de ciment",
+   "cat": "decor",
+   "format": "",
+   "finition": "mat",
+   "desc": "Motifs traditionnels aux couleurs franches, pour sols et murs.",
+   "img": "assets/img/produits/ciment.webp"
+  },
+  {
+   "id": "azulejos",
+   "nom": "Azulejos",
+   "cat": "decor",
+   "format": "",
+   "finition": "brillant",
+   "desc": "Faïence décorative d’inspiration portugaise.",
+   "img": "assets/img/produits/azulejos.webp"
+  },
+  {
+   "id": "mosaique",
+   "nom": "Mosaïque lagon",
+   "cat": "mosaique",
+   "format": "",
+   "finition": "brillant",
+   "desc": "Petits carreaux de pâte de verre bleu lagon, pour douches et piscines.",
+   "img": "assets/img/produits/mosaique.webp"
+  }
+ ]
 }

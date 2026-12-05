@@ -160,6 +160,61 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!$added && !$errors) flash('Aucune photo sélectionnée.', 'err');
             go('photos');
 
+        case 'prod_add':
+            $f = $_FILES['image'] ?? null;
+            $nom = post('nom', 80);
+            if ($nom === '') { flash('Donnez un nom au carreau.', 'err'); go('carreaux'); }
+            if (!$f || ($f['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) { flash('Choisissez l’image du carreau.', 'err'); go('carreaux'); }
+            try { $img = process_upload($f['tmp_name'], (int)$f['size'], (int)$f['error'], UPLOAD_DIR . '/produits', 1024, [240, 480]); }
+            catch (RuntimeException $ex) { flash('Image : ' . $ex->getMessage(), 'err'); go('carreaux'); }
+            $cats = array_column($site['categories_produits'] ?? [], 'id');
+            $cat = in_array($_POST['cat'] ?? '', $cats, true) ? $_POST['cat'] : ($cats[0] ?? '');
+            $fin = isset(FINITIONS[$_POST['finition'] ?? '']) ? $_POST['finition'] : 'brillant';
+            $p = ['id' => slugify($nom) . '-' . bin2hex(random_bytes(2)), 'nom' => $nom, 'cat' => $cat, 'format' => post('format', 30), 'finition' => $fin, 'desc' => post('desc', 300), 'img' => $img];
+            $site['produits'] = ($_POST['position'] ?? 'debut') === 'fin' ? array_merge($site['produits'] ?? [], [$p]) : array_merge([$p], $site['produits'] ?? []);
+            save_site($site) ? flash('Carreau « ' . e($nom) . ' » ajouté. Il est déjà visible en 3D sur la page Nos carreaux.') : flash('Enregistrement impossible.', 'err');
+            go('carreaux');
+
+        case 'prod_save':
+            $cats = array_column($site['categories_produits'] ?? [], 'id');
+            $new = []; $removed = 0; $errs = [];
+            foreach ($site['produits'] ?? [] as $i => $p) {
+                if (!empty($_POST['suppr'][$i])) { delete_product_img($p['img']); $removed++; continue; }
+                $p['nom'] = trim(mb_substr((string)($_POST['nom'][$i] ?? $p['nom']), 0, 80)) ?: $p['nom'];
+                $c = (string)($_POST['cat'][$i] ?? $p['cat']); $p['cat'] = in_array($c, $cats, true) ? $c : $p['cat'];
+                $p['format'] = trim(mb_substr((string)($_POST['format'][$i] ?? ''), 0, 30));
+                $fn = (string)($_POST['finition'][$i] ?? ''); $p['finition'] = isset(FINITIONS[$fn]) ? $fn : $p['finition'];
+                $p['desc'] = trim(mb_substr((string)($_POST['desc'][$i] ?? ''), 0, 300));
+                $up = $_FILES['img'] ?? null;
+                if ($up && ($up['error'][$i] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+                    try { $old = $p['img']; $p['img'] = process_upload($up['tmp_name'][$i], (int)$up['size'][$i], (int)$up['error'][$i], UPLOAD_DIR . '/produits', 1024, [240, 480]); delete_product_img($old); }
+                    catch (RuntimeException $ex) { $errs[] = e($p['nom']) . ' : ' . $ex->getMessage(); }
+                }
+                $p['_o'] = (float)($_POST['ordre'][$i] ?? $i + 1) + $i / 1000;
+                $new[] = $p;
+            }
+            usort($new, fn($a, $b) => $a['_o'] <=> $b['_o']);
+            foreach ($new as &$p) unset($p['_o']); unset($p);
+            $site['produits'] = $new;
+            save_site($site) ? flash('Carreaux enregistrés' . ($removed ? " ($removed supprimé" . ($removed > 1 ? 's' : '') . ')' : '') . '.') : flash('Enregistrement impossible.', 'err');
+            foreach ($errs as $er) flash($er, 'err');
+            go('carreaux');
+
+        case 'cat_save':
+            $cats = [];
+            foreach ((array)($_POST['cat_nom'] ?? []) as $i => $n) {
+                $n = trim(mb_substr((string)$n, 0, 40)); $id = (string)($_POST['cat_id'][$i] ?? '');
+                if ($n === '' || !empty($_POST['cat_suppr'][$i])) continue;
+                if ($id === '') $id = slugify($n) ?: 'cat-' . bin2hex(random_bytes(2));
+                $cats[$id] = ['id' => $id, 'nom' => $n];
+            }
+            if (!$cats) { flash('Gardez au moins une catégorie.', 'err'); go('carreaux'); }
+            $site['categories_produits'] = array_values($cats);
+            $first = array_key_first($cats); $moved = 0;
+            foreach ($site['produits'] ?? [] as &$p) { if (!isset($cats[$p['cat']])) { $p['cat'] = $first; $moved++; } } unset($p);
+            save_site($site) ? flash('Catégories enregistrées' . ($moved ? " ($moved carreau(x) déplacé(s) dans « " . e($cats[$first]['nom']) . ' »)' : '') . '.') : flash('Enregistrement impossible.', 'err');
+            go('carreaux');
+
         case 'password':
             if (!password_verify((string)($_POST['old'] ?? ''), $auth['hash'])) { flash('Mot de passe actuel incorrect.', 'err'); go('compte'); }
             $p1 = (string)($_POST['pass'] ?? '');
@@ -171,7 +226,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 /* ----------------------------------------------------- Photos envoyées */
-function process_upload(string $tmp, int $size, int $err): string {
+function process_upload(string $tmp, int $size, int $err, string $sub = UPLOAD_DIR, int $max = 1600, array $variants = VARIANTS): string {
     if ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE || $size > MAX_UPLOAD) throw new RuntimeException('fichier trop lourd (20 Mo maximum).');
     if ($err !== UPLOAD_ERR_OK || !is_uploaded_file($tmp)) throw new RuntimeException('envoi interrompu, réessayez.');
     if (!function_exists('imagecreatetruecolor')) throw new RuntimeException('l’extension GD de PHP n’est pas activée chez l’hébergeur.');
@@ -192,7 +247,15 @@ function process_upload(string $tmp, int $size, int $err): string {
         if ($rot) { $r = imagerotate($src, $rot, 0); if ($r) { imagedestroy($src); $src = $r; } }
     }
 
-    $dir = SITE_DIR . '/' . UPLOAD_DIR;
+    // PNG transparent : on pose l'image sur un fond blanc
+    if ($type === IMAGETYPE_PNG) {
+        $flat = imagecreatetruecolor(imagesx($src), imagesy($src));
+        imagefill($flat, 0, 0, imagecolorallocate($flat, 255, 255, 255));
+        imagecopy($flat, $src, 0, 0, 0, 0, imagesx($src), imagesy($src));
+        imagedestroy($src); $src = $flat;
+    }
+
+    $dir = SITE_DIR . '/' . $sub;
     if (!is_dir($dir) && !@mkdir($dir, 0755, true)) throw new RuntimeException('dossier assets/uploads impossible à créer.');
     $webp = function_exists('imagewebp');
     $ext = $webp ? 'webp' : 'jpg';
@@ -200,17 +263,28 @@ function process_upload(string $tmp, int $size, int $err): string {
     $save = function ($im, string $path) use ($webp) { return $webp ? imagewebp($im, $path, 78) : imagejpeg($im, $path, 82); };
 
     $w = imagesx($src); $h = imagesy($src);
-    $main = resize($src, $w, $h, 1600);
+    $main = resize($src, $w, $h, $max);
     if (!$save($main, "$dir/$id.$ext")) throw new RuntimeException('écriture impossible dans assets/uploads.');
     $mw = imagesx($main);
     if ($webp) {
-        foreach (VARIANTS as $vw) {
+        foreach ($variants as $vw) {
             if ($mw > $vw * 1.15) { $v = resize($main, $mw, imagesy($main), $vw); $save($v, "$dir/$id-{$vw}w.webp"); imagedestroy($v); }
         }
     }
     if ($main !== $src) imagedestroy($main);
     imagedestroy($src);
-    return UPLOAD_DIR . "/$id.$ext";
+    return $sub . "/$id.$ext";
+}
+
+function slugify(string $s): string {
+    $s = strtolower(trim(preg_replace('~[^A-Za-z0-9]+~', '-', iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $s) ?: $s), '-'));
+    return substr($s, 0, 40);
+}
+
+function delete_product_img(string $img): void {
+    if (!preg_match('~^assets/uploads/produits/([\w-]+)\.(webp|jpg)$~', $img, $m)) return; // les images d'origine ne sont pas effacées
+    @unlink(SITE_DIR . '/' . $img);
+    foreach ([240, 480] as $w) @unlink(SITE_DIR . "/assets/uploads/produits/{$m[1]}-{$w}w.webp");
 }
 
 function resize($src, int $w, int $h, int $max) {
@@ -232,7 +306,7 @@ function delete_upload(string $img): void {
 $page = $_GET['p'] ?? 'coord';
 $site = load_site();
 $flashes = $_SESSION['flash'] ?? []; unset($_SESSION['flash']);
-$nav = ['coord' => 'Coordonnées & horaires', 'photos' => 'Photos de réalisations', 'avis' => 'Avis clients', 'accueil' => 'Page d’accueil', 'legal' => 'Mentions légales', 'compte' => 'Mot de passe'];
+$nav = ['coord' => 'Coordonnées & horaires', 'carreaux' => 'Carreaux (3D)', 'photos' => 'Photos de réalisations', 'avis' => 'Avis clients', 'accueil' => 'Page d’accueil', 'legal' => 'Mentions légales', 'compte' => 'Mot de passe'];
 if (!isset($nav[$page])) $page = 'coord';
 $writable = is_writable(APP_DIR . '/data') && is_writable(DATA_FILE);
 $f = fn(string $k) => e(c($k));
@@ -479,6 +553,82 @@ textarea{min-height:110px;resize:vertical}
         </div>
         <div class="bar"><button class="btn" type="submit">Enregistrer</button></div>
       </form>
+
+<?php elseif ($page === 'carreaux'): $prods = $site['produits'] ?? []; $cats = $site['categories_produits'] ?? []; ?>
+      <h1>Carreaux (3D)</h1>
+      <p class="sub">Chaque carreau ajouté ici apparaît automatiquement <strong>en 3D</strong> sur la page <a href="../produits/" target="_blank" rel="noopener">Nos carreaux ↗</a>. Envoyez simplement une photo du carreau vu de face (PNG ou JPG, bien cadrée, sans les bords).</p>
+
+      <form method="post" enctype="multipart/form-data" class="card" id="up">
+        <input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="action" value="prod_add">
+        <h2>➕ Ajouter un carreau</h2>
+        <div class="grid2" style="grid-template-columns:200px minmax(0,1fr);align-items:start">
+          <label class="drop" id="drop" style="padding:14px;aspect-ratio:1/2;display:grid;place-items:center;overflow:hidden;position:relative">
+            <input type="file" name="image" accept="image/png,image/jpeg,image/webp" id="file">
+            <span id="droptxt"><strong>Image du carreau</strong><br><span class="hint">Cliquez ou glissez<br>PNG, JPG ou WebP</span></span>
+            <img id="prevtile" alt="" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          </label>
+          <div>
+            <div class="grid2">
+              <div class="field"><label for="pn">Nom du carreau</label><input id="pn" type="text" name="nom" maxlength="80" required placeholder="Ex. Marbre Statuario"></div>
+              <div class="field"><label for="pc">Catégorie</label><select id="pc" name="cat"><?php foreach ($cats as $c): ?><option value="<?= e($c['id']) ?>"><?= e($c['nom']) ?></option><?php endforeach; ?></select></div>
+              <div class="field"><label for="pf">Format <span class="hint">(en cm, donne la forme du carreau en 3D)</span></label><input id="pf" type="text" name="format" maxlength="30" placeholder="Ex. 60 × 120, 60 × 60, 20 × 120" list="formats"></div>
+              <div class="field"><label for="pfi">Finition <span class="hint">(règle le reflet)</span></label><select id="pfi" name="finition"><?php foreach (FINITIONS as $k => $l): ?><option value="<?= $k ?>"><?= $l ?></option><?php endforeach; ?></select></div>
+            </div>
+            <div class="field"><label for="pd">Description courte <span class="hint">(facultatif)</span></label><input id="pd" type="text" name="desc" maxlength="300"></div>
+            <div class="field"><label for="pp">Position</label><select id="pp" name="position"><option value="debut">En premier</option><option value="fin">À la fin</option></select></div>
+            <button class="btn" type="submit" id="upbtn">Ajouter le carreau</button>
+          </div>
+        </div>
+        <datalist id="formats"><option value="60 × 120"><option value="60 × 60"><option value="30 × 60"><option value="20 × 120"><option value="120 × 120"><option value="80 × 80"><option value="20 × 20"><option value="30 × 30"></datalist>
+      </form>
+
+      <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="action" value="prod_save">
+        <div class="card">
+          <h2><?= count($prods) ?> carreaux en ligne</h2>
+          <div class="photos" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">
+          <?php foreach ($prods as $i => $p): $th = thumb_of($p['img']); ?>
+            <div class="ph">
+              <img src="../<?= e($th) ?>" alt="" loading="lazy" style="aspect-ratio:1">
+              <div class="b">
+                <input type="text" name="nom[<?= $i ?>]" value="<?= e($p['nom']) ?>" aria-label="Nom">
+                <select name="cat[<?= $i ?>]" aria-label="Catégorie"><?php foreach ($cats as $c): ?><option value="<?= e($c['id']) ?>" <?= $p['cat'] === $c['id'] ? 'selected' : '' ?>><?= e($c['nom']) ?></option><?php endforeach; ?></select>
+                <div class="row" style="gap:6px"><input type="text" name="format[<?= $i ?>]" value="<?= e($p['format'] ?? '') ?>" placeholder="Format" aria-label="Format" list="formats" style="width:auto;flex:1">
+                <select name="finition[<?= $i ?>]" aria-label="Finition" style="flex:1"><?php foreach (FINITIONS as $k => $l): ?><option value="<?= $k ?>" <?= ($p['finition'] ?? '') === $k ? 'selected' : '' ?>><?= $l ?></option><?php endforeach; ?></select></div>
+                <input type="text" name="desc[<?= $i ?>]" value="<?= e($p['desc'] ?? '') ?>" placeholder="Description" aria-label="Description">
+                <label style="font-weight:400;font-size:.82rem;margin:0">Remplacer l’image <input type="file" name="img[<?= $i ?>]" accept="image/png,image/jpeg,image/webp" style="font-size:.78rem;width:100%"></label>
+                <div class="row"><label style="margin:0" for="po<?= $i ?>">Ordre</label><input id="po<?= $i ?>" type="number" name="ordre[<?= $i ?>]" value="<?= $i + 1 ?>" min="1">
+                <label class="del-l"><input type="checkbox" name="suppr[<?= $i ?>]" value="1" onchange="this.closest('.ph').classList.toggle('del',this.checked)"> Supprimer</label></div>
+              </div>
+            </div>
+          <?php endforeach; ?>
+          </div>
+        </div>
+        <div class="bar"><button class="btn" type="submit">Enregistrer les carreaux</button></div>
+      </form>
+
+      <form method="post" class="card">
+        <input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="action" value="cat_save">
+        <h2>Catégories <span class="hint">(onglets de la page Nos carreaux)</span></h2>
+        <?php foreach (array_merge($cats, [['id' => '', 'nom' => '']]) as $i => $c): ?>
+          <div class="row" style="display:flex;gap:10px;align-items:center;margin-bottom:10px">
+            <input type="hidden" name="cat_id[<?= $i ?>]" value="<?= e($c['id']) ?>">
+            <input type="text" name="cat_nom[<?= $i ?>]" value="<?= e($c['nom']) ?>" placeholder="<?= $c['id'] === '' ? '➕ Nouvelle catégorie (ex. Effet béton)' : '' ?>" aria-label="Nom de la catégorie" style="flex:1">
+            <?php if ($c['id'] !== ''): ?><label class="del-l"><input type="checkbox" name="cat_suppr[<?= $i ?>]" value="1"> Supprimer</label><?php endif; ?>
+          </div>
+        <?php endforeach; ?>
+        <p class="hint">Si vous supprimez une catégorie, ses carreaux passent dans la première catégorie de la liste.</p>
+        <button class="btn" type="submit">Enregistrer les catégories</button>
+      </form>
+      <script>
+      (function(){var f=document.getElementById('file'),d=document.getElementById('drop'),pv=document.getElementById('prevtile'),tx=document.getElementById('droptxt');
+      function show(){if(!f.files[0])return;pv.src=URL.createObjectURL(f.files[0]);pv.style.display='block';tx.style.display='none';}
+      f.addEventListener('change',show);
+      ['dragover','dragenter'].forEach(function(t){d.addEventListener(t,function(e){e.preventDefault();d.classList.add('over')})});
+      ['dragleave','drop'].forEach(function(t){d.addEventListener(t,function(e){e.preventDefault();d.classList.remove('over')})});
+      d.addEventListener('drop',function(e){f.files=e.dataTransfer.files;show()});
+      document.getElementById('up').addEventListener('submit',function(){var b=document.getElementById('upbtn');b.textContent='Envoi en cours…';})})();
+      </script>
 
 <?php elseif ($page === 'compte'): ?>
       <h1>Mot de passe</h1>

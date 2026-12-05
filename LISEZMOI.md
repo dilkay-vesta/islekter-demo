@@ -13,6 +13,7 @@ Ce qu'on peut modifier :
 | Section | Contenu |
 |---|---|
 | Coordonnées & horaires | téléphone, e-mail (qui reçoit aussi le formulaire), adresse, horaires, réseaux sociaux |
+| Carreaux (3D) | ajouter un carreau en envoyant son image (PNG/JPG) : il apparaît automatiquement **en 3D** sur la page « Nos carreaux » ; nom, catégorie (effet marbre, pierre, bois…), format (donne la forme du carreau 3D : 60 × 120, 60 × 60…), finition (brillant, satiné, mat, structuré = reflet), description, ordre, suppression, gestion des catégories |
 | Photos de réalisations | ajouter des photos (redimensionnées automatiquement), catégorie, description, ordre, suppression |
 | Avis clients | ajouter, modifier, supprimer |
 | Page d'accueil | texte de présentation, 4 chiffres clés |
@@ -32,6 +33,8 @@ Mot de passe oublié : supprimez le fichier `_app/data/admin.json` via le gestio
 5. Créer l'adresse e-mail `site@islekter-carrelage.com` (ou modifier `$EXPEDITEUR` dans `contact.php`) pour que les messages du formulaire ne partent pas en spam.
 6. Activer le certificat SSL gratuit (Let's Encrypt) dans le panneau de l'hébergeur.
 7. Faire pointer le nom de domaine vers le nouvel hébergement. **Ne résiliez l'ancien hébergement qu'après cette étape.**
+
+Conseil pour les images de carreaux : une photo **de face**, bien cadrée **sans les bords ni le décor**, d'au moins 800 px de côté.
 
 ⚠️ **Lors d'une future mise à jour du site**, ne renvoyez **pas** le dossier `_app/data` ni `assets/uploads` : ils contiennent vos modifications faites dans l'admin et vos photos.
 

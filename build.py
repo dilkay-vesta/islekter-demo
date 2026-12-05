@@ -255,9 +255,10 @@ def main():
             "header_mode": "header--light" if meta.get("header", "light") == "light" else "",
             "og_image": f"{SITE_URL}/assets/img/{meta.get('og', 'showroom-1.webp')}",
             "body": body,
+            "body_class": meta.get("bodyclass", ""),
         }
         # surbrillance du menu
-        for key in ["accueil", "showroom", "projets", "pose", "sdb", "inspirations", "realisations", "collections", "qui", "contact"]:
+        for key in ["accueil", "showroom", "projets", "pose", "sdb", "inspirations", "realisations", "collections", "produits", "qui", "contact"]:
             ctx[f"nav_{key}"] = ""
         if nav:
             for n in nav.split(","):

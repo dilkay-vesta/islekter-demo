@@ -33,7 +33,7 @@
       window.name = (window.name || '') + ' isk-seen isk-next';
       doc.classList.remove('no-tiles');
       doc.classList.add('is-leaving');
-      setTimeout(() => { location.href = a.href; }, 900);
+      setTimeout(() => { location.href = a.href; }, 1000);
     } else {
       doc.classList.add('is-fading');
       setTimeout(() => { location.href = a.href; }, 260);
@@ -300,6 +300,14 @@
         status.classList.add('is-err');
       } finally { btn.disabled = false; }
     });
+  }
+
+  /* Contact : message pré-rempli quand on vient d'un carreau (?produit=…) */
+  const prod = new URLSearchParams(location.search).get('produit');
+  const msg = $('#f-msg');
+  if (prod && msg && !msg.value) {
+    msg.value = `Bonjour, je suis intéressé(e) par le carreau « ${prod.slice(0, 80)} ». `;
+    const sel = $('#f-projet'); if (sel) sel.value = 'Achat de carrelage / faïence';
   }
 
   /* Année du pied de page */

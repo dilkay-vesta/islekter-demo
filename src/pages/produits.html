@@ -1,0 +1,52 @@
+<!--
+title: Nos carreaux en 3D : effet marbre, pierre, bois, ciment, mosaïque — ISLEKTER
+description: Faites tourner nos carreaux en 3D : effet marbre, effet pierre, effet bois, carreaux de ciment, mosaïques. À découvrir en vrai au showroom ISLEKTER de Commercy.
+slug: produits
+nav: inspirations,produits
+header: light
+bodyclass: page-3d
+og: showroom-2.webp
+-->
+<section class="p3d" id="viewer" aria-label="Visionneuse 3D des carreaux">
+  <div class="p3d__glow" aria-hidden="true"><span class="a"></span><span class="b"></span></div>
+  <canvas class="p3d__canvas" id="p3d-canvas" aria-hidden="true"></canvas>
+  <img class="p3d__flat" id="p3d-flat" alt="" hidden>
+
+  <div class="container p3d__top">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="{{root}}">Accueil</a><span>/</span><span>Nos carreaux</span></nav>
+    <h1 class="p3d__title">Nos carreaux <span>en 3D</span></h1>
+    <div class="ptabs" role="group" aria-label="Catégories"><?php render_product_tabs(); ?></div>
+  </div>
+
+  <div class="p3d__info" aria-live="polite">
+    <button class="p3d__arrow" id="p-prev" aria-label="Carreau précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="p3d__text">
+      <p class="p3d__meta" id="p-meta"></p>
+      <h2 class="p3d__name" id="p-name"></h2>
+      <p class="p3d__desc" id="p-desc"></p>
+      <a class="btn btn--light" id="p-cta" href="{{root}}contact/">Demander un devis<span class="hide-m"> pour ce carreau</span> {{icon:arrow}}</a>
+    </div>
+    <button class="p3d__arrow" id="p-next" aria-label="Carreau suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <p class="p3d__hint" aria-hidden="true"><span></span>Glisser pour faire tourner</p>
+</section>
+
+<section class="section section--dark p3d-list" aria-labelledby="all-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">La collection</span>
+        <h2 id="all-title" data-split>Tous nos carreaux</h2>
+      </div>
+      <p class="muted">Cliquez sur un carreau pour le voir en 3D. Toutes nos références sont à voir, toucher et comparer au showroom de Commercy.</p>
+    </div>
+    <div class="pgrid"><?php render_products_grid('{{root}}'); ?></div>
+    <p class="muted p3d-note">Rendu 3D indicatif : couleurs et nuances peuvent varier selon votre écran. Venez voir les échantillons au showroom.</p>
+  </div>
+</section>
+
+{{> cta}}
+
+<script type="application/json" id="produits-data"><?= products_json('{{root}}') ?></script>
+<script type="importmap">{ "imports": { "three": "../assets/js/three/three.module.min.js" } }</script>
+<script type="module" src="../assets/js/produits.js"></script>

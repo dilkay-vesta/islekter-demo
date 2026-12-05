@@ -110,3 +110,57 @@ function legal(string $k): string {
     $v = trim(c("legal.$k"));
     return $v !== '' ? nl2br(e($v)) : '<span class="todo">[à compléter dans l’espace admin]</span>';
 }
+
+/* ---------------------------------------------------------------------------
+   Carreaux (produits) présentés en 3D — gérés dans l'admin, section « Carreaux »
+   --------------------------------------------------------------------------- */
+const FINITIONS = ['brillant' => 'Brillant', 'satine' => 'Satiné', 'mat' => 'Mat', 'structure' => 'Structuré'];
+
+function product_categories(): array { return load_site()['categories_produits'] ?? []; }
+function products(): array { return load_site()['produits'] ?? []; }
+function category_name(string $id): string {
+    foreach (product_categories() as $c) { if ($c['id'] === $id) return $c['nom']; }
+    return '';
+}
+function thumb_of(string $img): string {
+    $t = preg_replace('/\.webp$/', '-240w.webp', $img);
+    return is_file(SITE_DIR . '/' . $t) ? $t : $img;
+}
+
+/** Données des carreaux pour la scène 3D (JSON sûr à placer dans une balise script). */
+function products_json(string $root): string {
+    $out = [];
+    foreach (products() as $p) {
+        $out[] = ['id' => $p['id'], 'nom' => $p['nom'], 'cat' => $p['cat'], 'catNom' => category_name($p['cat']),
+            'format' => $p['format'] ?? '', 'finition' => $p['finition'] ?? 'brillant',
+            'finitionNom' => FINITIONS[$p['finition'] ?? ''] ?? '', 'desc' => $p['desc'] ?? '', 'img' => $root . $p['img']];
+    }
+    return json_encode(['produits' => $out, 'categories' => product_categories()], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
+}
+
+/** Onglets de catégories (avec compteur). */
+function render_product_tabs(): void {
+    $counts = [];
+    foreach (products() as $p) $counts[$p['cat']] = ($counts[$p['cat']] ?? 0) + 1;
+    printf('<button class="ptab is-on" data-cat="*" aria-pressed="true">Tous <sup>%d</sup></button>', count(products()));
+    foreach (product_categories() as $c) {
+        if (empty($counts[$c['id']])) continue;
+        printf('<button class="ptab" data-cat="%s" aria-pressed="false">%s <sup>%d</sup></button>', e($c['id']), e($c['nom']), $counts[$c['id']]);
+    }
+}
+
+/** Grille de tous les carreaux (aussi lisible par Google). */
+function render_products_grid(string $root): void {
+    foreach (products() as $i => $p) {
+        printf('<button class="pcard" data-i="%d" data-cat="%s"><span class="pcard__img"><img src="%s" alt="Carreau %s" loading="lazy" width="240" height="240"></span><span class="pcard__name">%s</span><span class="pcard__cat">%s%s</span></button>' . "\n",
+            $i, e($p['cat']), e($root . thumb_of($p['img'])), e($p['nom']), e($p['nom']), e(category_name($p['cat'])),
+            ($p['format'] ?? '') !== '' ? ' · ' . e($p['format']) : '');
+    }
+}
+
+/** Quelques carreaux en vitrine sur l'accueil. */
+function render_products_teaser(string $root): void {
+    foreach (array_slice(products(), 0, 5) as $i => $p) {
+        printf('<span class="tease__tile" style="--i:%d"><img src="%s" alt="%s" loading="lazy" width="240" height="240"></span>', $i, e($root . thumb_of($p['img'])), e($p['nom']));
+    }
+}

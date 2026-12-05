@@ -38,9 +38,9 @@
   }
   </script>
 </head>
-<body>
+<body class="{{body_class}}">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
-  <div class="curtain" aria-hidden="true"><span style="--d:0.000s"></span><span style="--d:0.035s"></span><span style="--d:0.070s"></span><span style="--d:0.105s"></span><span style="--d:0.140s"></span><span style="--d:0.175s"></span><span style="--d:0.210s"></span><span style="--d:0.245s"></span><span style="--d:0.035s"></span><span style="--d:0.070s"></span><span style="--d:0.105s"></span><span style="--d:0.140s"></span><span style="--d:0.175s"></span><span style="--d:0.210s"></span><span style="--d:0.245s"></span><span style="--d:0.280s"></span><span style="--d:0.070s"></span><span style="--d:0.105s"></span><span style="--d:0.140s"></span><span style="--d:0.175s"></span><span style="--d:0.210s"></span><span style="--d:0.245s"></span><span style="--d:0.280s"></span><span style="--d:0.315s"></span><span style="--d:0.105s"></span><span style="--d:0.140s"></span><span style="--d:0.175s"></span><span style="--d:0.210s"></span><span style="--d:0.245s"></span><span style="--d:0.280s"></span><span style="--d:0.315s"></span><span style="--d:0.350s"></span><span style="--d:0.140s"></span><span style="--d:0.175s"></span><span style="--d:0.210s"></span><span style="--d:0.245s"></span><span style="--d:0.280s"></span><span style="--d:0.315s"></span><span style="--d:0.350s"></span><span style="--d:0.385s"></span><span style="--d:0.175s"></span><span style="--d:0.210s"></span><span style="--d:0.245s"></span><span style="--d:0.280s"></span><span style="--d:0.315s"></span><span style="--d:0.350s"></span><span style="--d:0.385s"></span><span style="--d:0.420s"></span></div>
+  <div class="curtain" aria-hidden="true"><span style="--d:0.000s;--dp:0.000s"></span><span style="--d:0.040s;--dp:0.045s"></span><span style="--d:0.080s;--dp:0.090s"></span><span style="--d:0.120s;--dp:0.135s"></span><span style="--d:0.160s;--dp:0.045s"></span><span style="--d:0.200s;--dp:0.090s"></span><span style="--d:0.240s;--dp:0.135s"></span><span style="--d:0.280s;--dp:0.180s"></span><span style="--d:0.040s;--dp:0.090s"></span><span style="--d:0.080s;--dp:0.135s"></span><span style="--d:0.120s;--dp:0.180s"></span><span style="--d:0.160s;--dp:0.225s"></span><span style="--d:0.200s;--dp:0.135s"></span><span style="--d:0.240s;--dp:0.180s"></span><span style="--d:0.280s;--dp:0.225s"></span><span style="--d:0.320s;--dp:0.270s"></span><span style="--d:0.080s;--dp:0.180s"></span><span style="--d:0.120s;--dp:0.225s"></span><span style="--d:0.160s;--dp:0.270s"></span><span style="--d:0.200s;--dp:0.315s"></span><span style="--d:0.240s;--dp:0.225s"></span><span style="--d:0.280s;--dp:0.270s"></span><span style="--d:0.320s;--dp:0.315s"></span><span style="--d:0.360s;--dp:0.360s"></span><span style="--d:0.120s;--dp:0.270s"></span><span style="--d:0.160s;--dp:0.315s"></span><span style="--d:0.200s;--dp:0.360s"></span><span style="--d:0.240s;--dp:0.405s"></span><span style="--d:0.280s;--dp:0.315s"></span><span style="--d:0.320s;--dp:0.360s"></span><span style="--d:0.360s;--dp:0.405s"></span><span style="--d:0.400s;--dp:0.450s"></span><span style="--d:0.160s;--dp:0s"></span><span style="--d:0.200s;--dp:0s"></span><span style="--d:0.240s;--dp:0s"></span><span style="--d:0.280s;--dp:0s"></span><span style="--d:0.320s;--dp:0s"></span><span style="--d:0.360s;--dp:0s"></span><span style="--d:0.400s;--dp:0s"></span><span style="--d:0.440s;--dp:0s"></span><span style="--d:0.200s;--dp:0s"></span><span style="--d:0.240s;--dp:0s"></span><span style="--d:0.280s;--dp:0s"></span><span style="--d:0.320s;--dp:0s"></span><span style="--d:0.360s;--dp:0s"></span><span style="--d:0.400s;--dp:0s"></span><span style="--d:0.440s;--dp:0s"></span><span style="--d:0.480s;--dp:0s"></span></div>
   <img class="curtain__logo" src="{{root}}assets/img/logo-blanc.png" alt="" aria-hidden="true" width="340" height="103">
   <noscript><style>.curtain,.curtain__logo{display:none}</style></noscript>
 
@@ -63,6 +63,7 @@
         <div class="nav__item{{nav_inspirations}}">
           <button class="nav__link" aria-haspopup="true">Inspirations {{icon:chevron}}</button>
           <div class="nav__sub">
+            <a href="{{root}}produits/"{{nav_produits}}>Nos carreaux en 3D {{icon:arrow}}</a>
             <a href="{{root}}realisations/"{{nav_realisations}}>Réalisations {{icon:arrow}}</a>
             <a href="{{root}}collections/"{{nav_collections}}>Collections {{icon:arrow}}</a>
           </div>
@@ -83,6 +84,7 @@
       <li><a class="big" href="{{root}}showroom/">Showroom</a></li>
       <li><a class="big" href="{{root}}pose-de-carrelage/">Pose de carrelage</a></li>
       <li><a class="big" href="{{root}}creation-de-salle-de-bain/">Salle de bain</a></li>
+      <li><a class="big" href="{{root}}produits/">Nos carreaux</a></li>
       <li><a class="big" href="{{root}}realisations/">Réalisations</a></li>
       <li><a class="big" href="{{root}}collections/">Collections</a></li>
       <li><a class="big" href="{{root}}qui-sommes-nous/">Qui sommes-nous ?</a></li>
@@ -118,6 +120,7 @@
             <li><a href="{{root}}creation-de-salle-de-bain/">Création de salle de bain</a></li>
             <li><a href="{{root}}showroom/">Showroom</a></li>
             <li><a href="{{root}}collections/">Collections</a></li>
+            <li><a href="{{root}}produits/">Nos carreaux en 3D</a></li>
           </ul>
         </div>
         <div>
