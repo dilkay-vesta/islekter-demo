@@ -53,3 +53,20 @@ Conseil pour les images de carreaux : une photo **de face**, bien cadrée **sans
 ## Cookies / RGPD
 
 Le site public ne dépose **aucun cookie** (seul l'espace admin utilise un cookie de session, strictement nécessaire) : polices hébergées localement, pas de statistiques Google, vidéo hébergée sur le site, plan Google Maps chargé seulement au clic. Pas besoin de bandeau cookies.
+
+## Référencement local (SEO) et IA (GEO) : à faire en dehors du site
+
+Le site est optimisé (titres, pages Meuse et Nancy, données structurées, FAQ, `llms.txt`, robots IA autorisés). Pour apparaître sur « carrelage Meuse », il faut aussi :
+
+1. **Mettre le nouveau site en ligne** sur islekter-carrelage.com (les adresses des pages sont conservées).
+2. **Google Search Console** (search.google.com/search-console) : valider le domaine, envoyer `https://www.islekter-carrelage.com/sitemap.xml`, demander l'indexation de l'accueil et de `/carrelage-meuse/`.
+3. **Fiche Google Business Profile** (business.google.com) — le plus important pour la recherche locale :
+   - revendiquer / vérifier la fiche, nom **ISLEKTER Carrelage** ;
+   - catégorie principale « Magasin de carrelage », secondaires « Carreleur », « Magasin de salles de bain » ;
+   - adresse, téléphone et horaires **identiques au site** ;
+   - zone desservie : Meuse, Meurthe-et-Moselle ;
+   - lien vers le site, 20 à 30 photos (showroom, chantiers), une publication par mois ;
+   - **demander un avis Google à chaque client satisfait** et répondre à tous les avis.
+4. **Mêmes nom, adresse, téléphone partout** : Pages Jaunes, Bing Places, Apple Business Connect, Facebook, Houzz, annuaires d'artisans (Obat, Habitatpresto…).
+5. **Situation administrative** : la fiche INSEE (SIRET 494 856 107 00029) indique « fermé depuis le 30/04/2024 ». Si l'entreprise a changé de structure, mettre à jour le SIRET partout (mentions légales via l'admin, Google, annuaires) pour que Google ne la considère pas comme fermée.
+6. **Liens locaux** : partenaires (fabricants, architectes, agences immobilières), presse locale (L'Est Républicain), associations, mairie.
