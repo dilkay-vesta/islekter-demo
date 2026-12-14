@@ -22,19 +22,53 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    "name": "ISLEKTER Carrelage",
-    "description": "Professionnels du carrelage et de la salle de bain à Commercy (Meuse) depuis plus de 40 ans.",
-    "url": "https://www.islekter-carrelage.com/",
-    "telephone": "{{j:tel}}",
-    "email": "{{j:email}}",
-    "image": "https://www.islekter-carrelage.com/assets/img/showroom-1.webp",
-    "logo": "https://www.islekter-carrelage.com/assets/img/logo.png",
-    "address": { "@type": "PostalAddress", "streetAddress": "{{j:adresse}}", "addressLocality": "{{j:cp_ville}}", "addressCountry": "FR" },
-    "geo": { "@type": "GeoCoordinates", "latitude": 48.7552, "longitude": 5.5872 },
-    "areaServed": ["Meuse", "Meurthe-et-Moselle", "Nancy", "Commercy"],
-    "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "12:00" }, { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "14:00", "closes": "19:00" }],
-    "sameAs": ["{{j:facebook}}", "{{j:linkedin}}", "{{j:instagram}}"]
+    "@graph": [
+      {
+        "@type": ["HomeAndConstructionBusiness", "HomeGoodsStore"],
+        "@id": "https://www.islekter-carrelage.com/#entreprise",
+        "name": "ISLEKTER Carrelage",
+        "alternateName": "ISLEKTER",
+        "description": "Entreprise familiale de carrelage et de salle de bain à Commercy (Meuse) depuis plus de 40 ans : showroom de 300 m², pose de carrelage intérieur et extérieur, création et rénovation de salles de bain en Meuse et en Meurthe-et-Moselle.",
+        "url": "https://www.islekter-carrelage.com/",
+        "telephone": "<?= j(tel_link()) ?>",
+        "email": "{{j:email}}",
+        "image": "https://www.islekter-carrelage.com/assets/img/showroom-1.webp",
+        "logo": "https://www.islekter-carrelage.com/assets/img/logo.png",
+        "address": { "@type": "PostalAddress", "streetAddress": "{{j:adresse}}", "postalCode": "<?= j(cp()) ?>", "addressLocality": "<?= j(ville()) ?>", "addressRegion": "Grand Est", "addressCountry": "FR" },
+        "geo": { "@type": "GeoCoordinates", "latitude": 48.7552, "longitude": 5.5872 },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=ISLEKTER+Commercy",
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "12:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "14:00", "closes": "19:00" }
+        ],
+        "areaServed": [
+          { "@type": "AdministrativeArea", "name": "Meuse" },
+          { "@type": "AdministrativeArea", "name": "Meurthe-et-Moselle" },
+          { "@type": "City", "name": "Commercy" }, { "@type": "City", "name": "Saint-Mihiel" }, { "@type": "City", "name": "Vaucouleurs" },
+          { "@type": "City", "name": "Ligny-en-Barrois" }, { "@type": "City", "name": "Bar-le-Duc" }, { "@type": "City", "name": "Verdun" },
+          { "@type": "City", "name": "Toul" }, { "@type": "City", "name": "Nancy" }, { "@type": "City", "name": "Pont-à-Mousson" }
+        ],
+        "knowsAbout": ["Pose de carrelage", "Carrelage intérieur", "Carrelage extérieur", "Faïence", "Mosaïque", "Pierre naturelle", "Salle de bain sur-mesure", "Douche à l’italienne", "Salle de bain PMR", "Terrasse en carrelage", "Plage de piscine"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Services ISLEKTER",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pose de carrelage intérieur et extérieur", "url": "https://www.islekter-carrelage.com/pose-de-carrelage/" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Création et rénovation de salle de bain", "url": "https://www.islekter-carrelage.com/creation-de-salle-de-bain/" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Vente de carrelage, faïence et sanitaires en showroom", "url": "https://www.islekter-carrelage.com/showroom/" } }
+          ]
+        },
+        "sameAs": [<?= implode(', ', array_map(fn($u) => '"' . j($u) . '"', array_filter([c('facebook'), c('instagram'), c('linkedin')]))) ?>]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.islekter-carrelage.com/#site",
+        "url": "https://www.islekter-carrelage.com/",
+        "name": "ISLEKTER Carrelage",
+        "inLanguage": "fr-FR",
+        "publisher": { "@id": "https://www.islekter-carrelage.com/#entreprise" }
+      }{{breadcrumb_ld}}
+    ]
   }
   </script>
 </head>
@@ -128,7 +162,8 @@
           <ul>
             <li><a href="{{root}}qui-sommes-nous/">Qui sommes-nous ?</a></li>
             <li><a href="{{root}}realisations/">Réalisations</a></li>
-            <li><a href="{{root}}zones-d-intervention/">Zones d’intervention &amp; FAQ</a></li>
+            <li><a href="{{root}}carrelage-meuse/">Carrelage en Meuse</a></li>
+            <li><a href="{{root}}carrelage-nancy/">Carrelage à Nancy &amp; Toul</a></li>
             <li><a href="{{root}}contact/">Contact &amp; devis</a></li>
           </ul>
         </div>

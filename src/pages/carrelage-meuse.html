@@ -1,17 +1,18 @@
 <!--
-title: Carreleur en Meuse et Meurthe-et-Moselle : Commercy, Nancy, Toul, Bar-le-Duc — ISLEKTER
-description: Carreleur et créateur de salles de bain en Meuse (55) et Meurthe-et-Moselle (54) : Commercy, Saint-Mihiel, Toul, Nancy, Bar-le-Duc, Verdun… Showroom à Commercy, devis gratuit.
-slug: zones-d-intervention
+title: Carreleur en Meuse : Commercy, Bar-le-Duc, Verdun | ISLEKTER
+description: Votre carreleur en Meuse (55) : carrelage et salles de bain à Commercy, Saint-Mihiel, Vaucouleurs, Bar-le-Duc, Verdun. Showroom à Commercy, devis gratuit.
+slug: carrelage-meuse
+crumb: Carrelage en Meuse
 header: light
 og: real-24.webp
 -->
 <section class="page-hero page-hero--short">
   <div class="page-hero__bg"><img src="../assets/img/real-19.webp" alt="" data-parallax="0.15" fetchpriority="high"></div>
   <div class="container">
-    <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="{{root}}">Accueil</a><span>/</span><span>Zones d’intervention</span></nav>
-    <span class="eyebrow">Meuse (55) · Meurthe-et-Moselle (54)</span>
-    <h1 data-split>Votre carreleur en Meuse et Meurthe-et-Moselle</h1>
-    <p class="lead">Depuis notre showroom de Commercy, nos équipiers posent vos carrelages et créent vos salles de bain dans tout le sud meusien et jusqu’à l’agglomération de Nancy.</p>
+    <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="{{root}}">Accueil</a><span>/</span><span>Carrelage en Meuse</span></nav>
+    <span class="eyebrow">Meuse (55)</span>
+    <h1 data-split>Votre carreleur en Meuse</h1>
+    <p class="lead">Installée à Commercy depuis plus de 40 ans, ISLEKTER pose vos carrelages et crée vos salles de bain dans toute la Meuse&nbsp;: Commercy, Saint-Mihiel, Vaucouleurs, Ligny-en-Barrois, Bar-le-Duc, Verdun…</p>
   </div>
 </section>
 
@@ -19,12 +20,13 @@ og: real-24.webp
   <div class="container split-block">
     <div>
       <span class="eyebrow">Où intervenons-nous&nbsp;?</span>
-      <h2 data-split>Entre Commercy, Toul et Nancy</h2>
-      <p class="lead" data-reveal>Installée à Commercy depuis plus de 40 ans, ISLEKTER accompagne les particuliers et les professionnels de la Meuse et de la Meurthe-et-Moselle pour leurs travaux de carrelage et de salle de bain.</p>
-      <p class="muted" data-reveal>Nous intervenons notamment à :</p>
+      <h2 data-split>Un carreleur meusien, au cœur du département</h2>
+      <p class="lead" data-reveal>Notre showroom de Commercy est idéalement placé au centre du sud meusien&nbsp;: nous intervenons chez les particuliers comme chez les professionnels, pour un sol, une crédence, une douche à l’italienne ou une salle de bain complète.</p>
+      <p class="muted" data-reveal>Communes de la Meuse où nous intervenons notamment&nbsp;:</p>
       <ul class="pill-list" data-reveal>
-        <li>Commercy</li><li>Saint-Mihiel</li><li>Vaucouleurs</li><li>Void-Vacon</li><li>Ligny-en-Barrois</li><li>Bar-le-Duc</li><li>Verdun</li><li>Toul</li><li>Pont-à-Mousson</li><li>Nancy</li><li>Vandœuvre-lès-Nancy</li><li>Villers-lès-Nancy</li>
+        <li>Commercy</li><li>Saint-Mihiel</li><li>Vaucouleurs</li><li>Void-Vacon</li><li>Sorcy-Saint-Martin</li><li>Euville</li><li>Lérouville</li><li>Ligny-en-Barrois</li><li>Bar-le-Duc</li><li>Verdun</li>
       </ul>
+      <p class="muted" data-reveal>Vous êtes en Meurthe-et-Moselle&nbsp;? Voir <a href="{{root}}carrelage-nancy/"><strong>carrelage à Nancy, Toul et en Meurthe-et-Moselle</strong></a>.</p>
       <p class="muted" data-reveal>Votre commune n’est pas dans la liste&nbsp;? Appelez-nous au <a href="tel:{{f:tel_link}}"><strong>{{c:tel}}</strong></a> : nous étudions chaque projet.</p>
     </div>
     <div class="stack">
@@ -62,7 +64,7 @@ og: real-24.webp
     <div class="faq" data-reveal>
       <details open>
         <summary>Où se trouve le showroom ISLEKTER&nbsp;?</summary>
-        <p>Notre showroom de 300 m² se trouve au {{c:adresse}}, {{c:cp_ville}}. Horaires : {{f:horaires}}.</p>
+        <p>Notre showroom de carrelage de 300 m² se trouve au {{c:adresse}}, {{c:cp_ville}}, en Meuse. Horaires : {{f:horaires}}.</p>
       </details>
       <details>
         <summary>Le devis est-il gratuit&nbsp;?</summary>
@@ -101,8 +103,8 @@ og: real-24.webp
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Où se trouve le showroom ISLEKTER ?", "acceptedAnswer": {"@type": "Answer", "text": "Notre showroom de 300 m² se trouve au {{c:adresse}}, {{c:cp_ville}}. Horaires : {{f:horaires}}."}},
-    {"@type": "Question", "name": "Le devis est-il gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, nos devis sont gratuits et sans engagement. Contactez-nous par téléphone au {{c:tel}} ou via le formulaire de contact."}},
+    {"@type": "Question", "name": "Où se trouve le showroom ISLEKTER ?", "acceptedAnswer": {"@type": "Answer", "text": "Notre showroom de carrelage de 300 m² se trouve au {{j:adresse}}, {{j:cp_ville}}, en Meuse. Horaires : <?= j(horaires()) ?>."}},
+    {"@type": "Question", "name": "Le devis est-il gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, nos devis sont gratuits et sans engagement. Contactez-nous par téléphone au {{j:tel}} ou via le formulaire de contact."}},
     {"@type": "Question", "name": "Dans quels secteurs intervenez-vous ?", "acceptedAnswer": {"@type": "Answer", "text": "Nous intervenons en Meuse et en Meurthe-et-Moselle, notamment autour de Commercy, Saint-Mihiel, Toul, Bar-le-Duc, Verdun et dans l’agglomération de Nancy."}},
     {"@type": "Question", "name": "Créez-vous des salles de bain complètes ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Nous concevons votre salle de bain en 3D, puis nous réalisons l’ensemble des travaux : carrelage, faïence, douche à l’italienne, baignoire, meubles, vasques, robinetterie et finitions."}},
     {"@type": "Question", "name": "Réalisez-vous des salles de bain adaptées (PMR) ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, nous aménageons des salles de bain accessibles aux personnes à mobilité réduite, avec douche de plain-pied et équipements adaptés."}},

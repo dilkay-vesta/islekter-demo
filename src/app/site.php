@@ -164,3 +164,7 @@ function render_products_teaser(string $root): void {
         printf('<span class="tease__tile" style="--i:%d"><img src="%s" alt="%s" loading="lazy" width="240" height="240"></span>', $i, e($root . thumb_of($p['img'])), e($p['nom']));
     }
 }
+
+/** Code postal et ville séparés (pour les données structurées). */
+function cp(): string { return preg_match('/\b(\d{5})\b/', c('cp_ville'), $m) ? $m[1] : ''; }
+function ville(): string { return trim(preg_replace('/\b\d{5}\b/', '', c('cp_ville'))); }

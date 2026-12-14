@@ -18,6 +18,7 @@ Dans les pages et les partials on peut écrire :
   {{icon:nom}}       une icône SVG
   {{> cta}}          insère src/partials/cta.html
 """
+import json
 import re
 import shutil
 from pathlib import Path
@@ -256,6 +257,10 @@ def main():
             "og_image": f"{SITE_URL}/assets/img/{meta.get('og', 'showroom-1.webp')}",
             "body": body,
             "body_class": meta.get("bodyclass", ""),
+            "breadcrumb_ld": (",\n      " + json.dumps({"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE_URL + "/"},
+                {"@type": "ListItem", "position": 2, "name": meta.get("crumb") or meta.get("title", "").split(" | ")[0].split(" — ")[0].split(" : ")[0],
+                 "item": f"{SITE_URL}/{slug}/"}]}, ensure_ascii=False)) if slug and slug != "404" else "",
         }
         # surbrillance du menu
         for key in ["accueil", "showroom", "projets", "pose", "sdb", "inspirations", "realisations", "collections", "produits", "qui", "contact"]:
@@ -282,10 +287,15 @@ def main():
             urls.append(ctx["canonical"])
         print("✓", dest.relative_to(ROOT))
 
+    import datetime
+    today = datetime.date.today().isoformat()
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sitemap += "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
+    sitemap += "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     (OUT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+    # robots.txt : tout le site ouvert aux moteurs de recherche ET aux moteurs IA (GEO), sauf l'admin
+    bots = ["*", "Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended"]
+    robots = "".join(f"User-agent: {b}\nAllow: /\nDisallow: /admin/\nDisallow: /_app/\n\n" for b in bots)
+    (OUT / "robots.txt").write_text(robots + f"Sitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
     print("\nSite généré dans", OUT)
 
 

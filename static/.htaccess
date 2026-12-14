@@ -25,6 +25,8 @@ Options -Indexes
   # Anciennes adresses WordPress
   RewriteRule ^cookies-et-traceurs/?$ /politique-de-confidentialite/ [L,R=301]
   RewriteRule ^feed/?$ / [L,R=301]
+  # Résumé pour les moteurs IA (GEO)
+  RewriteRule ^llms\.txt$ llms.php [L]
 </IfModule>
 
 # Pas d'exécution de scripts dans le dossier des photos envoyées
