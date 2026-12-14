@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact & devis gratuit — ISLEKTER Carrelage Commercy</title>
-  <meta name="description" content="Contactez ISLEKTER pour votre projet de carrelage ou de salle de bain. Devis gratuit. 12 rue des Artilleurs, 55200 Commercy — 03 29 91 14 23.">
+  <title>Devis gratuit carrelage et salle de bain | ISLEKTER Commercy</title>
+  <meta name="description" content="Contactez ISLEKTER pour votre projet de carrelage ou de salle de bain. Devis gratuit. 12 avenue des Artilleurs, 55200 Commercy — 03 29 91 14 23.">
   <link rel="canonical" href="https://www.islekter-carrelage.com/contact/">
   <meta name="theme-color" content="#15181c">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="ISLEKTER Carrelage">
-  <meta property="og:title" content="Contact & devis gratuit — ISLEKTER Carrelage Commercy">
-  <meta property="og:description" content="Contactez ISLEKTER pour votre projet de carrelage ou de salle de bain. Devis gratuit. 12 rue des Artilleurs, 55200 Commercy — 03 29 91 14 23.">
+  <meta property="og:title" content="Devis gratuit carrelage et salle de bain | ISLEKTER Commercy">
+  <meta property="og:description" content="Contactez ISLEKTER pour votre projet de carrelage ou de salle de bain. Devis gratuit. 12 avenue des Artilleurs, 55200 Commercy — 03 29 91 14 23.">
   <meta property="og:url" content="https://www.islekter-carrelage.com/contact/">
   <meta property="og:image" content="https://www.islekter-carrelage.com/assets/img/showroom-1.webp">
   <link rel="icon" type="image/png" href="../assets/img/favicon.png">
@@ -573,7 +573,7 @@ transition: border-color .3s, background .3s, box-shadow .3s; appearance: none; 
 @font-face { font-family: "Archivo"; src: url("../assets/fonts/archivo-latin-900-italic.woff2") format("woff2"); font-weight: 900; font-style: italic; font-display: swap; }
 .page-3d { background: #060607; }
 .page-3d .p3d-list, .page-3d .section--dark { background: #060607; }
-.p3d { position: relative; height: 100svh; min-height: 640px; overflow: hidden; color: #fff; background: #060607; isolation: isolate; touch-action: pan-y; cursor: grab; }
+.p3d { position: relative; height: 100svh; min-height: 680px; display: flex; flex-direction: column; overflow: hidden; color: #fff; background: #060607; isolation: isolate; touch-action: pan-y; cursor: grab; }
 .p3d.is-drag { cursor: grabbing; }
 .p3d__glow span { position: absolute; border-radius: 50%; filter: blur(90px); transition: background-color 1.2s var(--ease); z-index: -1; }
 .p3d__glow .a { width: 70vmax; height: 70vmax; left: 50%; top: 56%; translate: -50% -50%; background: var(--glow, #8fa3c7); opacity: .32; }
@@ -581,16 +581,17 @@ transition: border-color .3s, background .3s, box-shadow .3s; appearance: none; 
 .p3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .p3d__flat[hidden] { display: none; }
 .p3d__flat { position: absolute; left: 50%; top: 50%; translate: -50% -55%; width: min(240px, 46vw); aspect-ratio: 1 / 2; object-fit: cover; border-radius: 6px; box-shadow: 0 40px 80px rgba(0,0,0,.6); }
-.p3d__top { position: relative; z-index: 2; padding-top: calc(var(--header-h) + 26px); }
+.p3d__top { position: relative; z-index: 2; flex: none; padding-top: calc(var(--header-h) + 22px); }
+.p3d__stage { position: relative; flex: 1; min-height: 440px; }
 .p3d__top .breadcrumb { margin-bottom: 14px; }
-.p3d__title { font-family: "Archivo", var(--font-title); font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -.02em; line-height: .9; font-size: clamp(2rem, 4vw, 3.4rem); margin: 0 0 20px; }
+.p3d__title { font-family: "Archivo", var(--font-title); font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -.02em; line-height: .9; font-size: clamp(2rem, 3.6vw, 3.2rem); margin: 0 0 16px; }
 .p3d__title span { color: transparent; -webkit-text-stroke: 1.3px #fff; }
-.ptabs { display: flex; flex-wrap: wrap; gap: 8px; max-width: 620px; }
+.ptabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .ptab { padding: 9px 15px; border-radius: 99px; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; font-family: var(--font-title); font-size: .92rem; transition: background .3s, color .3s, border-color .3s; }
 .ptab sup { opacity: .55; margin-left: 2px; }
 .ptab:hover { border-color: #fff; }
 .ptab.is-on { background: #fff; color: #000; border-color: #fff; }
-.p3d__info { position: absolute; z-index: 2; left: 50%; bottom: 54px; translate: -50% 0; width: min(760px, calc(100% - 2 * var(--gutter))); display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: 18px; text-align: center; cursor: default; }
+.p3d__info { position: absolute; z-index: 2; left: 50%; bottom: 40px; translate: -50% 0; width: min(760px, calc(100% - 2 * var(--gutter))); display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: 18px; text-align: center; cursor: default; }
 .p3d__meta { margin: 0 0 8px; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.7); }
 .p3d__name { font-family: "Archivo", var(--font-title); font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -.02em; line-height: .9; font-size: clamp(2.2rem, 5vw, 4.2rem); margin: 0 0 12px; text-shadow: 0 6px 40px rgba(0,0,0,.6); }
 .p3d__name.swap, .p3d__desc.swap { animation: pswap .6s var(--ease); }
@@ -600,7 +601,7 @@ transition: border-color .3s, background .3s, box-shadow .3s; appearance: none; 
 .p3d__arrow { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); display: grid; place-items: center; color: #fff; background: rgba(0,0,0,.3); transition: background .3s, border-color .3s; }
 .p3d__arrow:hover { background: rgba(255,255,255,.12); border-color: #fff; }
 .p3d__arrow svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
-.p3d__hint { position: absolute; z-index: 2; right: var(--gutter); top: calc(var(--header-h) + 34px); margin: 0; display: flex; align-items: center; gap: 10px; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.p3d__hint { position: absolute; z-index: 2; right: var(--gutter); top: 14px; margin: 0; display: flex; align-items: center; gap: 10px; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6); }
 .p3d__hint span { width: 26px; height: 26px; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; position: relative; }
 .p3d__hint span::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: #fff; animation: hint 2.4s var(--ease) infinite; }
 @keyframes hint { 0%, 100% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
@@ -614,9 +615,17 @@ transition: border-color .3s, background .3s, box-shadow .3s; appearance: none; 
 .pcard__name { font-family: var(--font-title); font-weight: 600; }
 .pcard__cat { font-size: .8rem; color: rgba(255,255,255,.55); }
 .p3d-note { font-size: .85rem; margin-top: 30px; }
+@media (min-width: 861px) {
+.p3d__info { left: calc(max(0px, (100vw - var(--container)) / 2) + var(--gutter)); top: 50%; bottom: auto; translate: 0 -50%; width: min(420px, 36%); text-align: left;
+grid-template-columns: 48px 48px minmax(0, 1fr); grid-template-areas: "t t t" "p n ."; row-gap: 22px; column-gap: 10px; }
+.p3d__text { grid-area: t; }
+#p-prev { grid-area: p; } #p-next { grid-area: n; }
+.p3d__name { font-size: clamp(2.4rem, 4.2vw, 4.4rem); }
+.p3d__desc { margin-left: 0; }
+}
 @media (max-width: 860px) {
 .p3d__hint { display: none; }
-.p3d__info { bottom: 26px; grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 8px; }
+.p3d__info { bottom: 18px; grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 8px; }
 .p3d__arrow { width: 40px; height: 40px; }
 .p3d__desc { display: none; }
 .hide-m { display: none; }
@@ -734,19 +743,54 @@ body { font-size: 16px; }
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    "name": "ISLEKTER Carrelage",
-    "description": "Professionnels du carrelage et de la salle de bain à Commercy (Meuse) depuis plus de 40 ans.",
-    "url": "https://www.islekter-carrelage.com/",
-    "telephone": "03 29 91 14 23",
-    "email": "contact@islekter-carrelage.com",
-    "image": "https://www.islekter-carrelage.com/assets/img/showroom-1.webp",
-    "logo": "https://www.islekter-carrelage.com/assets/img/logo.png",
-    "address": { "@type": "PostalAddress", "streetAddress": "12 rue des Artilleurs", "addressLocality": "55200 Commercy", "addressCountry": "FR" },
-    "geo": { "@type": "GeoCoordinates", "latitude": 48.7552, "longitude": 5.5872 },
-    "areaServed": ["Meuse", "Meurthe-et-Moselle", "Nancy", "Commercy"],
-    "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "12:00" }, { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "14:00", "closes": "19:00" }],
-    "sameAs": ["https://www.facebook.com/Islektercarrelagecommercy/", "https://www.linkedin.com/company/islekter/", "https://instagram.com/islekter_carrelage"]
+    "@graph": [
+      {
+        "@type": ["HomeAndConstructionBusiness", "HomeGoodsStore"],
+        "@id": "https://www.islekter-carrelage.com/#entreprise",
+        "name": "ISLEKTER Carrelage",
+        "alternateName": "ISLEKTER",
+        "description": "Entreprise familiale de carrelage et de salle de bain à Commercy (Meuse) depuis plus de 40 ans : showroom de 300 m², pose de carrelage intérieur et extérieur, création et rénovation de salles de bain en Meuse et en Meurthe-et-Moselle.",
+        "url": "https://www.islekter-carrelage.com/",
+        "telephone": "+33329911423",
+        "email": "contact@islekter-carrelage.com",
+        "image": "https://www.islekter-carrelage.com/assets/img/showroom-1.webp",
+        "logo": "https://www.islekter-carrelage.com/assets/img/logo.png",
+        "address": { "@type": "PostalAddress", "streetAddress": "12 avenue des Artilleurs", "postalCode": "55200", "addressLocality": "Commercy", "addressRegion": "Grand Est", "addressCountry": "FR" },
+        "geo": { "@type": "GeoCoordinates", "latitude": 48.7552, "longitude": 5.5872 },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=ISLEKTER+Commercy",
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "12:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "14:00", "closes": "19:00" }
+        ],
+        "areaServed": [
+          { "@type": "AdministrativeArea", "name": "Meuse" },
+          { "@type": "AdministrativeArea", "name": "Meurthe-et-Moselle" },
+          { "@type": "City", "name": "Commercy" }, { "@type": "City", "name": "Saint-Mihiel" }, { "@type": "City", "name": "Vaucouleurs" },
+          { "@type": "City", "name": "Ligny-en-Barrois" }, { "@type": "City", "name": "Bar-le-Duc" }, { "@type": "City", "name": "Verdun" },
+          { "@type": "City", "name": "Toul" }, { "@type": "City", "name": "Nancy" }, { "@type": "City", "name": "Pont-à-Mousson" }
+        ],
+        "knowsAbout": ["Pose de carrelage", "Carrelage intérieur", "Carrelage extérieur", "Faïence", "Mosaïque", "Pierre naturelle", "Salle de bain sur-mesure", "Douche à l’italienne", "Salle de bain PMR", "Terrasse en carrelage", "Plage de piscine"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Services ISLEKTER",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pose de carrelage intérieur et extérieur", "url": "https://www.islekter-carrelage.com/pose-de-carrelage/" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Création et rénovation de salle de bain", "url": "https://www.islekter-carrelage.com/creation-de-salle-de-bain/" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Vente de carrelage, faïence et sanitaires en showroom", "url": "https://www.islekter-carrelage.com/showroom/" } }
+          ]
+        },
+        "sameAs": ["https://www.facebook.com/Islektercarrelagecommercy/", "https://instagram.com/islekter_carrelage", "https://www.linkedin.com/company/islekter/"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.islekter-carrelage.com/#site",
+        "url": "https://www.islekter-carrelage.com/",
+        "name": "ISLEKTER Carrelage",
+        "inLanguage": "fr-FR",
+        "publisher": { "@id": "https://www.islekter-carrelage.com/#entreprise" }
+      },
+      {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.islekter-carrelage.com/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.islekter-carrelage.com/contact/"}]}
+    ]
   }
   </script>
 </head>
@@ -804,7 +848,7 @@ body { font-size: 16px; }
     </ul>
     <div class="mobile-menu__foot">
       <a href="tel:+33329911423">03 29 91 14 23</a>
-      <span>12 rue des Artilleurs, 55200 Commercy</span>
+      <span>12 avenue des Artilleurs, 55200 Commercy</span>
       <span>Du mardi au samedi · 9 h – 12 h et 14 h – 19 h</span>
     </div>
   </div>
@@ -857,7 +901,7 @@ body { font-size: 16px; }
       <div class="infos" data-stagger=".1">
         <a class="info" href="tel:+33329911423" data-reveal="right"><span class="info__icon" style="color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Téléphone</small><strong>03 29 91 14 23</strong></span></a>
         <a class="info" href="mailto:contact@islekter-carrelage.com" data-reveal="right"><span class="info__icon" style="color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span><small>E-mail</small><strong>contact@islekter-carrelage.com</strong></span></a>
-        <a class="info" href="https://maps.google.com/?q=12%20rue%20des%20Artilleurs%2055200%20Commercy" target="_blank" rel="noopener" data-reveal="right"><span class="info__icon" style="color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 7-8 12-8 12s-8-5-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Showroom</small><strong>12 rue des Artilleurs<br>55200 Commercy</strong></span></a>
+        <a class="info" href="https://maps.google.com/?q=12%20avenue%20des%20Artilleurs%2055200%20Commercy" target="_blank" rel="noopener" data-reveal="right"><span class="info__icon" style="color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 7-8 12-8 12s-8-5-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Showroom</small><strong>12 avenue des Artilleurs<br>55200 Commercy</strong></span></a>
         <div class="info" data-reveal="right"><span class="info__icon" style="color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><small>Horaires</small><strong>Du mardi au samedi<br>9 h – 12 h et 14 h – 19 h</strong></span></div>
       </div>
       <div data-reveal>
@@ -872,7 +916,7 @@ body { font-size: 16px; }
       <div class="map__placeholder">
         <div>
           <div class="map__pin" aria-hidden="true"></div>
-          <strong>12 rue des Artilleurs, 55200 Commercy</strong>
+          <strong>12 avenue des Artilleurs, 55200 Commercy</strong>
           <p>Le plan est fourni par Google Maps, qui peut déposer des cookies. Il ne se charge que si vous cliquez.</p>
           <button class="btn" type="button" style="margin-top:14px">Afficher le plan</button>
         </div>
@@ -907,14 +951,15 @@ body { font-size: 16px; }
           <ul>
             <li><a href="../qui-sommes-nous/">Qui sommes-nous ?</a></li>
             <li><a href="../realisations/">Réalisations</a></li>
-            <li><a href="../zones-d-intervention/">Zones d’intervention &amp; FAQ</a></li>
+            <li><a href="../carrelage-meuse/">Carrelage en Meuse</a></li>
+            <li><a href="../carrelage-nancy/">Carrelage à Nancy &amp; Toul</a></li>
             <li><a href="../contact/">Contact &amp; devis</a></li>
           </ul>
         </div>
         <div>
           <p class="footer__title">Showroom</p>
           <ul>
-            <li>12 rue des Artilleurs<br>55200 Commercy</li>
+            <li>12 avenue des Artilleurs<br>55200 Commercy</li>
             <li><a href="tel:+33329911423">03 29 91 14 23</a></li>
             <li><a href="mailto:contact@islekter-carrelage.com">contact@islekter-carrelage.com</a></li>
             <li>Du mardi au samedi · 9 h – 12 h et 14 h – 19 h</li>
